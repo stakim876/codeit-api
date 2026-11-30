@@ -1,9 +1,9 @@
 /*
-  복습: 게시물 목록에서 보는 사람의 좋아요 여부 붙이기, 글을 지우면 올린 사진도 지우기
-  핵심: author와 images를 username, profileImage, imageUrls로 펼친다. 글을 지운 뒤에는 /uploads로 시작하는 주소만 path.basename으로 파일 이름을 꺼내 지운다.
-  이유: 표는 사람과 사진이 나뉘어 있고, 화면은 이름과 주소 배열을 원한다. https 주소는 우리 파일이 아니라서 건너뛴다. basename이 없으면 ../로 uploads 밖까지 지울 수 있다.
-  실행: limit 기본값은 5다. 한 개 더 읽어 hasNext를 정하고, 커서가 있으면 그 id는 skip한다. userId가 없으면 liked는 false다. 없는 글은 404, 없는 작성자로 만들면 400이다. 파일 삭제에 실패해도 글 삭제는 200이다.
-  활용: 피드가 /api/posts?userId=와 limit, cursor로 다음 페이지를 받을 때 쓴다. 화면이 직접 올린 사진은 글을 지우면 같이 사라진다.
+  복습: 게시물 목록을 커서 다음부터 읽고, 글을 지우면 사진도 지우기
+  핵심: 커서는 마지막 글의 시각과 번호를 base64url로 접은 문자열이다. 다음 글은 시각이 더 이르거나, 시각이 같고 번호가 더 작다.
+  이유: 번호만 건너뛰면 같은 시각의 글이 빠지거나, 그 글이 지워지면 목록이 끊긴다.
+  실행: getPosts는 limit보다 하나를 더 읽어 hasNext와 nextCursor를 만든다.
+  활용: requests/cursor.http의 둘째 페이지가 받은 커서를 그대로 돌려 보낸다.
 */
 
 // ~/instagram-api/services/postService.js
@@ -11,10 +11,11 @@ import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { prisma } from '../db.js';
 import { BadRequestError, NotFoundError } from '../errors.js';
+import { cursorSchema } from '../schemas/postSchema.js';
 
 // 저장하는 모양과 내보내는 모양은 다르다.
-// 표는 글쓴이를 번호로, 사진을 딴 표의 줄로 갖고 있지만,
-// 화면이 기다리는 것은 이름 한 줄과 사진 주소 목록이다.
+// 테이블은 글쓴이를 번호로, 사진을 딴 테이블의 행으로 갖고 있지만,
+// 화면에 필요한 것은 이름 한 줄과 사진 주소 목록이다.
 function flatten({ author, images, _count, ...post }) {
   return {
     ...post,
@@ -26,7 +27,7 @@ function flatten({ author, images, _count, ...post }) {
   };
 }
 
-// 쓸 칸만 골라서 받는다 — 안 쓰는 칸은 아예 안 실어 온다.
+// 쓸 필드만 골라서 받는다 — 안 쓰는 필드는 아예 안 실어 온다.
 // 사진은 언제나 차례대로 읽는다 — 캐러셀이 넘기는 순서가 이 차례다.
 const postFields = {
   id: true,
@@ -41,6 +42,30 @@ const postFields = {
   images: { select: { imageUrl: true }, orderBy: { imgOrder: 'asc' } },
 };
 
+// 커서는 «마지막으로 내준 게시물의 시각과 번호» 를 문자열 하나로 인코딩한 것이다.
+// 받는 쪽은 뜻을 몰라도 된다 — 받아 두었다가 다음 요청에 그대로 돌려주기만 한다.
+function encodeCursor({ createdAt, id }) {
+  return Buffer.from(JSON.stringify({ createdAt, id })).toString('base64url');
+}
+
+function decodeCursor(cursor) {
+  try {
+    return cursorSchema.parse(JSON.parse(Buffer.from(cursor, 'base64url').toString()));
+  } catch {
+    throw new BadRequestError('커서 값이 올바르지 않아요');
+  }
+}
+
+// 목록은 «시각이 늦은 순, 같으면 번호가 큰 순» 이다. 그러니 커서 다음 행은
+// 시각이 더 이르거나, 시각이 같고 번호가 더 작은 행이다.
+// `lte` 가 인덱스에서 시작 위치를 찾고, OR 는 시각이 같은 행에서 커서 앞의 행을 걸러 낸다.
+function afterCursor({ createdAt, id }) {
+  return {
+    createdAt: { lte: createdAt },
+    OR: [{ createdAt: { lt: createdAt } }, { id: { lt: id } }],
+  };
+}
+
 export async function getPosts({ username, userId, limit = 5, cursor }) {
   // 누가 보는지 알 때만 그 사람이 누른 좋아요를 센다.
   // userId 가 undefined 면 `where` 가 «조건 없음» 이 되어 누가 누른 좋아요든 다 센다.
@@ -50,16 +75,25 @@ export async function getPosts({ username, userId, limit = 5, cursor }) {
 
   // 하나 더 달라고 한다 — 더 있는지 없는지를 «세지 않고» 알아내는 방법이다.
   const posts = await prisma.post.findMany({
-    where: { author: { username } },
+    where: {
+      author: { username },
+      // 커서가 오면 «그 게시물 다음»부터다. 커서의 값만 쓰므로 그 게시물이 지워졌어도 이어진다.
+      ...(cursor ? afterCursor(decodeCursor(cursor)) : {}),
+    },
     select: fields,
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    take: limit + 1, // 커서가 오면 «그 게시물 다음» 부터다. 커서가 가리키는 줄 자신은 건너뛴다.
-    ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+    take: limit + 1,
   });
 
   const hasNext = posts.length > limit;
+  const page = posts.slice(0, limit);
 
-  return { items: posts.slice(0, limit).map(flatten), hasNext };
+  return {
+    items: page.map(flatten),
+    hasNext,
+    // 다음 페이지가 있을 때만 커서를 만든다 — 마지막 페이지의 null 은 «여기가 끝» 이라는 뜻이다.
+    nextCursor: hasNext ? encodeCursor(page[page.length - 1]) : null,
+  };
 }
 
 export async function getPost(id) {

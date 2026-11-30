@@ -1,9 +1,9 @@
 /*
-  복습: 게시물 생성과 수정의 본문 규칙
-  핵심: 생성은 authorId와 사진 주소 한 장 이상이 필수다. 수정은 그 필드와 likeCount를 일부만 보낼 수 있다.
-  이유: 사진 없는 글을 만들기 전에, 그리고 표에 없는 필드를 넣기 전에 요청을 거른다.
-  실행: imageUrls가 빈 배열이면 생성은 실패한다. 수정 스키마는 partial이라 빈 객체도 통과한다. 수정에서는 imageUrls를 받지 않는다.
-  활용: 라우터의 validateBody가 이 스키마로 req.body를 바꾼 뒤 서비스를 부른다.
+  복습: 게시물 본문과 목록 쿼리 규칙
+  핵심: 생성과 수정은 본문 스키마, 목록은 limit 1~50과 커서 문자열이다. 커서를 푼 값은 시각과 번호여야 한다.
+  이유: 주소의 값은 전부 문자열로 들어오고, 상한이 없으면 한 번에 표를 다 달라고 할 수 있다.
+  실행: postListQuerySchema는 쿼리를 검사하고, cursorSchema는 푼 JSON을 검사한다.
+  활용: 잘못된 커서는 400이고, limit=100000도 400이다.
 */
 
 // ~/instagram-api/schemas/postSchema.js
@@ -26,3 +26,16 @@ export const postCreateSchema = z.object({
 export const postUpdateSchema = z
   .object({ ...postFields, likeCount: z.number().int().nonnegative() })
   .partial();
+
+// 목록 주소의 쿼리 문자열. 주소에서 오는 값은 전부 문자열이라 숫자로 바꿔서 검사한다.
+// 상한이 없으면 주소 한 줄로 테이블 전체를 달라고 할 수 있다.
+export const postListQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+  cursor: z.string().min(1).optional(),
+});
+
+// 커서는 우리가 만들어 준 문자열이지만 돌아올 때는 밖에서 오는 값이다 — 푼 값도 검사한다.
+export const cursorSchema = z.object({
+  createdAt: z.iso.datetime(),
+  id: z.int32(),
+});
