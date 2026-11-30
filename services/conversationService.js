@@ -19,21 +19,29 @@ const personFields = { id: true, username: true, name: true, profileImage: true 
 const messageFields = { id: true, senderId: true, content: true, createdAt: true };
 
 // 대화방 한 줄 - 두 자리의 사람과 가장 최근 메시지 하나를 함께 받는다.
+// 가장 최근 메시지는 대화방 행에 적어 둔 번호로 그 메시지 한 행만 읽는다.
 const conversationFields = {
   id: true,
   createdAt: true,
+  lastMessageAt: true,
+  aClearedAt: true,
+  bClearedAt: true,
   participantA: { select: personFields },
   participantB: { select: personFields },
-  messages: { select: messageFields, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 1 },
+  lastMessage: { select: messageFields },
 };
 
 // 두 자리 가운데 내가 아닌 쪽이 상대다. 응답에는 상대만 싣는다.
-// 메시지가 하나도 없는 방은 lastMessage 가 null 이다.
-function toConversation({ participantA, participantB, messages, ...conversation }, myId) {
+// 메시지가 하나도 없는 방은 lastMessage 가 null 이다. 내가 지운 시각 전의 메시지도 미리보기로 주지 않는다.
+// 지운 시각은 그 사람만의 기록이라 응답에 싣지 않는다.
+function toConversation({ participantA, participantB, aClearedAt, bClearedAt, lastMessage, ...conversation }, myId) {
+  const iAmA = participantA.id === myId;
+  const clearedAt = iAmA ? aClearedAt : bClearedAt;
+
   return {
     ...conversation,
-    otherUser: participantA.id === myId ? participantB : participantA,
-    lastMessage: messages[0] ?? null,
+    otherUser: iAmA ? participantB : participantA,
+    lastMessage: lastMessage && (!clearedAt || lastMessage.createdAt > clearedAt) ? lastMessage : null,
   };
 }
 
@@ -72,19 +80,39 @@ function afterCursor({ createdAt, id }) {
   };
 }
 
-// 내 대화방 목록 - 늦게 만든 방이 먼저다. 한 번에 limit 개씩 나눠 준다.
+// 목록의 커서 다음 방 - 마지막 메시지 시각이 더 이르거나, 시각이 같고 번호가 더 작은 방이다.
+function afterListCursor({ lastMessageAt, id }) {
+  return {
+    lastMessageAt: { lte: lastMessageAt },
+    OR: [{ lastMessageAt: { lt: lastMessageAt } }, { id: { lt: id } }],
+  };
+}
+
+// 내 대화방 목록 - 마지막 메시지가 늦은 방이 먼저다. 한 번에 limit 개씩 나눠 준다.
 export async function getConversations(myId, { limit = 20, cursor }) {
   const rows = await prisma.conversation.findMany({
     where: {
       // 두 조건이 모두 OR 를 써서 한 객체에 펼치면 뒤의 OR 가 앞의 OR 를 덮는다 - AND 로 묶는다.
       AND: [
-        // 내가 a 자리에 있고 지우지 않은 방과, b 자리에 있고 지우지 않은 방
-        { OR: [{ participantAId: myId, aClearedAt: null }, { participantBId: myId, bClearedAt: null }] },
-        cursor ? afterCursor(decodeCursor(cursor)) : {},
+        // 내가 a 자리에 있는 방과 b 자리에 있는 방 - 지운 적이 없거나, 지운 뒤에 메시지가 온 방만
+        // fields 는 값이 아니라 같은 행의 다른 컬럼과 비교할 때 쓴다(last_message_at > a_cleared_at).
+        {
+          OR: [
+            {
+              participantAId: myId,
+              OR: [{ aClearedAt: null }, { lastMessageAt: { gt: prisma.conversation.fields.aClearedAt } }],
+            },
+            {
+              participantBId: myId,
+              OR: [{ bClearedAt: null }, { lastMessageAt: { gt: prisma.conversation.fields.bClearedAt } }],
+            },
+          ],
+        },
+        cursor ? afterListCursor(decodeCursor(cursor, 'lastMessageAt')) : {},
       ],
     },
     select: conversationFields,
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    orderBy: [{ lastMessageAt: 'desc' }, { id: 'desc' }],
     take: limit + 1,
   });
 
@@ -94,7 +122,7 @@ export async function getConversations(myId, { limit = 20, cursor }) {
   return {
     items: page.map((row) => toConversation(row, myId)),
     hasNext,
-    nextCursor: hasNext ? encodeCursor(page[page.length - 1]) : null,
+    nextCursor: hasNext ? encodeCursor(page[page.length - 1], 'lastMessageAt') : null,
   };
 }
 
@@ -192,10 +220,22 @@ export async function sendMessage(conversationId, myId, content) {
   // 이력을 줄 때와 같은 확인 - 없는 방과 남의 방이면 404 에러를 던진다.
   const conversation = await findMyConversation(conversationId, myId);
 
-  // 이벤트로 알릴 때 어느 방의 메시지인지 화면이 알아야 해서 대화방 번호를 함께 싣는다.
-  const message = await prisma.directMessage.create({
-    data: { conversationId, senderId: myId, content },
-    select: { conversationId: true, ...historyFields },
+  // 메시지를 만들고 그 방의 «마지막 메시지» 도 고친다. 둘 중 하나만 되면 목록과 이력이 어긋나서 한 트랜잭션으로 묶는다.
+  const message = await prisma.$transaction(async (tx) => {
+    // 이벤트로 알릴 때 어느 방의 메시지인지 화면이 알아야 해서 대화방 번호를 함께 싣는다.
+    const created = await tx.directMessage.create({
+      data: { conversationId, senderId: myId, content },
+      select: { conversationId: true, ...historyFields },
+    });
+
+    // 이 메시지보다 늦은 메시지가 이미 적혀 있으면 고치지 않는다 - 늦게 끝난 요청이 앞 메시지로 덮어쓰지 않게.
+    // update 는 맞는 행이 없으면 에러를 던져 메시지까지 되돌린다. updateMany 는 고친 수(0)만 돌려준다.
+    await tx.conversation.updateMany({
+      where: { id: conversationId, lastMessageAt: { lte: created.createdAt } },
+      data: { lastMessageId: created.id, lastMessageAt: created.createdAt },
+    });
+
+    return created;
   });
 
   return { message, participantAId: conversation.participantAId, participantBId: conversation.participantBId };
