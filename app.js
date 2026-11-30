@@ -1,34 +1,32 @@
 /*
-  복습: 허용한 화면 주소만 받고, 올린 사진을 그 화면이 다시 띄우게 하기
-  핵심: helmet의 사진 정책은 cross-origin이다. /uploads는 uploads 폴더를 열고, /api/uploads가 사진 주소를 만든다.
-  이유: 기본 CORP는 same-origin이라 다른 포트 화면의 img가 사진을 못 띄운다. 사진 바이트는 JSON 본문이 아니다.
-  실행: CORS_ORIGIN을 쉼표로 나눠 origin에 넣는다. credentials는 주석이라 꺼져 있다. 없는 주소는 404이고, HttpError는 status로 응답한다.
-  활용: 화면이 사진을 먼저 올리고, 받은 /uploads 주소를 게시물 imageUrls에 넣는다.
+  복습: 미들웨어와 라우터를 붙이는 순서
+  핵심: logger, helmet, CORS, JSON, 정적 사진, API 라우터, 없는 주소, 에러 처리가 이 파일에 모인다.
+  이유: 순서가 바뀌면 문서 주소에도 캐시나 폐기 알림이 붙거나, 본문을 읽기 전에 실패 모양이 갈린다.
+  실행: /api/docs는 Swagger다. 좋아요는 /api/posts/:id/likes에 별도 라우터로 붙는다.
+  활용: 새 주소가 안 먹으면 이 파일에서 라우터를 붙였는지 먼저 본다.
 */
 
 // ~/instagram-api/app.js
 import express from 'express';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import postsRouter from './routes/posts.js';
+import likesRouter from './routes/likes.js';
 import authRouter from './routes/auth.js';
 import uploadsRouter from './routes/uploads.js';
 import { HttpError } from './errors.js';
-import cookieParser from 'cookie-parser';
+import { logger } from './middlewares/logger.js';
+import swaggerUi from 'swagger-ui-express';
+import { openapi } from './docs/openapi.js';
 
 const app = express();
 
-const allowedOrigins = process.env.CORS_ORIGIN.split(',').map((one) =>
-  one.trim(),
-);
+const allowedOrigins = process.env.CORS_ORIGIN.split(',').map((one) => one.trim());
 
-// 다른 포트 화면의 <img>가 /uploads 사진을 읽을 수 있게 사진 정책만 cross-origin으로 연다.
+app.use(logger);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({
-  origin: allowedOrigins,
-  // 쿠키를 요청에 싣는 설정. 켜면 출처를 전부 허용할 수 없어서, 아직 주석으로 둔다.
-  // credentials: true,
-}));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -40,14 +38,26 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/posts', postsRouter);
+app.use('/api/posts/:id/likes', likesRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/uploads', uploadsRouter);
+
+// API 문서 — 사람은 /api/docs 화면으로, 프로그램은 /api/openapi.json 으로 읽는다.
+app.get('/api/openapi.json', (req, res) => {
+  res.json(openapi);
+});
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.use((req, res) => {
   res.status(404).json({ message: '그런 주소는 없어요' });
 });
 
 app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+
   if (err instanceof HttpError) {
     const body = { message: err.message };
     if (err.details) body.details = err.details;
