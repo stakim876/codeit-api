@@ -1,15 +1,16 @@
 /*
-  복습: 사용자 저장과 비밀번호 해시
-  핵심: 휴대폰 번호는 숫자만 저장한다. 비밀번호는 bcrypt 해시로만 둔다.
-  이유: 비밀번호 원문을 테이블에 두면 그 표가 새는 순간 계정이 열린다.
-  실행: createUser는 해시를 받고, 같은 연락처는 409다.
-  활용: 가입 요청은 컨트롤러가 해시를 만들어 이 서비스에 넘긴다.
+  복습: 비밀번호 확인과 사용자 저장
+  핵심: 로그인은 저장한 해시와 입력한 비밀번호를 비교한다. 해시가 없으면 실패다.
+  이유: 해시가 없는 옛 계정은 compare에 넣기 전에 거절해야 한다.
+  실행: checkPassword가 사용자를 찾고 비교한다. setPassword가 해시를 다시 쓴다.
+  활용: 시드와 관리자 스크립트가 setPassword로 비밀번호를 넣는다.
 */
 
 // ~/instagram-api/services/userService.js
+import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcrypt';
 import { prisma } from '../db.js';
-import { ConflictError } from '../errors.js';
+import { ConflictError, NotFoundError } from '../errors.js';
 
 // 응답에 실어 보낼 컬럼만 고른다.
 const userFields = { id: true, username: true, profileImage: true };
@@ -27,12 +28,37 @@ const digitsOnly = (phone) => phone.replaceAll('-', '');
 // 비밀번호를 해시할 때의 cost — 하나 올리면 해시 한 번에 걸리는 시간이 두 배가 된다.
 const PASSWORD_COST = 12;
 
-export function findUserByUsername(username) {
-  return prisma.user.findUnique({ where: { username }, select: userFields });
-}
+// 비교할 해시가 없을 때 대신 비교할 가짜 해시 — 서버가 뜰 때 한 번만 만든다.
+// 원래 글자는 아무도 모르는 무작위 값이라, 이 해시와 맞는 비밀번호는 없다고 봐도 된다.
+const DUMMY_HASH = await bcrypt.hash(randomUUID(), PASSWORD_COST);
 
 export function findUserById(id) {
   return prisma.user.findUnique({ where: { id }, select: userFields });
+}
+
+// 로그인 — 사용자 이름과 비밀번호가 맞으면 그 사람을, 아니면 null 을 돌려준다.
+// 해시는 이 함수 안에서만 꺼내 쓰고, 돌려줄 때는 응답에 실을 컬럼만 남긴다.
+export async function checkPassword(username, password) {
+  const user = await prisma.user.findUnique({
+    where: { username },
+    select: { ...userFields, passwordHash: true },
+  });
+
+  // 사람이 없거나 비밀번호가 없어도(password_hash 가 NULL) 가짜 해시와 비교한다.
+  // 실패의 이유와 상관없이 compare 를 한 번씩 거쳐서, 응답이 오기까지 걸리는 시간이 같아진다.
+  const matched = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
+
+  // 가짜 해시와 비교했으면 결과와 상관없이 실패다.
+  if (!user || user.passwordHash === null || !matched) return null;
+
+  const { passwordHash, ...found } = user;
+
+  // 지금보다 낮은 cost 로 만든 해시면, 맞는 비밀번호를 받은 김에 지금 cost 로 다시 만들어 둔다.
+  if (bcrypt.getRounds(passwordHash) < PASSWORD_COST) {
+    await setPassword(username, password);
+  }
+
+  return found;
 }
 
 export async function createUser({ password, ...data }) {
@@ -63,4 +89,17 @@ export async function isTaken(type, value) {
   });
 
   return user !== null;
+}
+
+// 이미 있는 사람의 비밀번호를 새로 정한다 — 관리자 스크립트가 부르고, cost 를 올린 뒤에는 로그인도 부른다.
+export async function setPassword(username, password) {
+  const passwordHash = await bcrypt.hash(password, PASSWORD_COST);
+
+  try {
+    return await prisma.user.update({ where: { username }, data: { passwordHash }, select: userFields });
+  } catch (error) {
+    // 그 사용자 이름의 사람이 없으면 바꿀 행이 없다.
+    if (error.code === 'P2025') throw new NotFoundError('USER_NOT_FOUND');
+    throw error;
+  }
 }

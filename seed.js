@@ -1,23 +1,26 @@
 /*
   복습: 샘플 사람과 글, 댓글을 테이블에 넣기
-  핵심: 이름을 정렬해 사용자를 만들고, 글과 사진을 한 번에 넣은 뒤 댓글, 그다음 답글을 넣는다.
-  이유: 글은 사용자 번호가 필요하고, 답글은 원댓글 번호가 필요하다. 표를 비울 때는 외래 키 순서대로 자른다.
-  실행: npm run seed는 좋아요, 사진, 댓글, 글, 사용자를 비우고 번호를 1부터 다시 매긴다. seungtae는 이름 정렬 때문에 4번이 된다.
-  활용: 빈 데이터베이스에 화면이 볼 샘플을 다시 넣을 때 쓴다.
+  핵심: 사람은 userService.createUser로 만들고, 비밀번호도 그 서비스를 통해 둔다.
+  이유: 시드가 테이블에 직접 쓰면 가입과 다른 모양의 행이 생긴다.
+  실행: 샘플 사람에게 이름 뒤에 1234를 붙인 비밀번호를 넣는다.
+  활용: 로그인 실습은 이 시드 계정으로 한다.
 */
 
 // ~/instagram-api/seed.js
 import { prisma } from './db.js';
+import * as userService from './services/userService.js';
 import { posts } from './data/posts.js';
 import { comments } from './data/comments.js';
 
+// 데이터 파일은 «몇 분 전» 을 적어둔다 — 언제 실행해도 방금 올라온 글처럼 들어가게.
+// 테이블에는 그 컬럼이 없으니 빼내고 작성 시각으로 바꾼다. 한 번도 안 고친 행이라 고친 시각도 같다.
 function withTimes({ minutesAgo, ...row }) {
   const createdAt = new Date(Date.now() - minutesAgo * 60 * 1000);
   return { ...row, createdAt, updatedAt: createdAt };
 }
 
-// 표를 하나 만들 때마다 이 목록에 넣어야 한다.
-// 빠뜨리면 「외래 키가 걸린 표는 못 비운다」며 막힌다.
+// 테이블을 하나 만들 때마다 이 목록에 넣어야 한다.
+// 빠뜨리면 「외래 키가 걸린 테이블은 못 비운다」며 막힌다.
 await prisma.$executeRaw`
   TRUNCATE TABLE post_likes, post_images, comments, posts, users RESTART IDENTITY`;
 
@@ -32,12 +35,15 @@ for (const row of [...posts, ...comments, ...replies]) {
 
 names.sort();
 
-await prisma.user.createMany({
-  data: names.map((username) => ({
+// 시드도 사람이 들어오는 길(userService.createUser)로 넣는다 — 비밀번호를 해시로 바꾸는 일은 거기서 한다.
+// 개발용 비밀번호는 «사용자 이름 + 1234» 다(jaehoon → jaehoon1234).
+for (const username of names) {
+  await userService.createUser({
     username,
     profileImage: posts.find((post) => post.username === username)?.profileImage ?? null,
-  })),
-});
+    password: `${username}1234`,
+  });
+}
 
 const users = await prisma.user.findMany();
 const idOf = (username) => users.find((user) => user.username === username).id;
@@ -63,7 +69,7 @@ await prisma.comment.createMany({
   })),
 });
 
-// 답글도 같은 comments 표에 들어간다. 다만 가리킬 원댓글이 먼저 있어야 하니 한 박자 뒤다.
+// 답글도 같은 comments 테이블에 들어간다. 다만 가리킬 원댓글이 먼저 있어야 하니 원댓글을 넣은 «뒤에» 넣는다.
 // 여기는 일부러 두 박자로 둔다 — 중첩해서 적으면 답글이 원댓글 바로 뒤에 들어가
 // 댓글 번호가 통째로 밀린다. 지금 번호를 그대로 두려고 이 차례를 지킨다.
 const createdComments = await prisma.comment.findMany({ orderBy: { id: 'asc' } });
