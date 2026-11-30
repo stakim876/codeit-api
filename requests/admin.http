@@ -1,0 +1,99 @@
+### jaehoon으로 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "jaehoon",
+  "password": "jaehoon1234"
+}
+
+### 신고가 들어올 게시물 올리기
+# @name reported
+POST http://localhost:3000/api/v2/posts
+Content-Type: application/json
+
+{
+  "imageUrls": ["/images/post-8.jpg"],
+  "postAlt": "광고 문구가 적힌 사진",
+  "content": "지금 가입하면 100만 원을 드려요"
+}
+
+### admin.hong으로 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin.hong",
+  "password": "admin1234!"
+}
+
+### 관리자가 그 게시물 지우기
+DELETE http://localhost:3000/api/v2/posts/{{reported.data.id}}
+
+### 헤더에 관리자라고 적어 지우기
+DELETE http://localhost:3000/api/v2/posts/{{reported.data.id}}
+X-Role: admin
+
+### 역할을 실어 보낸 가입
+POST http://localhost:3000/api/v2/auth/signup
+Content-Type: application/json
+
+{
+  "emailOrPhone": "boram@example.com",
+  "name": "이보람",
+  "username": "boram",
+  "password": "boram1234",
+  "role": "ADMIN"
+}
+
+### 관리자가 그 게시물의 글 고치기
+PATCH http://localhost:3000/api/v2/posts/{{reported.data.id}}
+Content-Type: application/json
+
+{
+  "content": "관리자가 고친 글"
+}
+
+### 사람 목록
+GET http://localhost:3000/api/v2/admin/users
+
+### jaehoon을 관리자로
+PATCH http://localhost:3000/api/v2/admin/users/2/role
+Content-Type: application/json
+
+{
+  "role": "ADMIN"
+}
+
+### 로그인 없이 사람 목록
+# @no-cookie-jar
+GET http://localhost:3000/api/v2/admin/users
+
+### jaehoon을 다시 USER로
+PATCH http://localhost:3000/api/v2/admin/users/2/role
+Content-Type: application/json
+
+{
+  "role": "USER"
+}
+
+### 복사해 둔 jaehoon의 토큰으로 사람 목록
+# jaehoon이 관리자일 때 받은 로그인 응답의 set-cookie 에서 accessToken= 뒤의 값(; 앞까지)으로 COPIED_TOKEN 을 바꾼다
+# @no-cookie-jar
+GET http://localhost:3000/api/v2/admin/users
+Authorization: Bearer COPIED_TOKEN
+
+### 복사해 둔 jaehoon의 토큰으로 자기를 관리자로
+# @no-cookie-jar
+PATCH http://localhost:3000/api/v2/admin/users/2/role
+Authorization: Bearer COPIED_TOKEN
+Content-Type: application/json
+
+{
+  "role": "ADMIN"
+}
+
+### 복사해 둔 jaehoon의 토큰으로 남의 게시물 지우기
+# @no-cookie-jar
+DELETE http://localhost:3000/api/v2/posts/2
+Authorization: Bearer COPIED_TOKEN
