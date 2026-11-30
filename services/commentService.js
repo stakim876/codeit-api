@@ -1,6 +1,6 @@
 // ~/instagram-api/services/commentService.js
 import { prisma } from '../db.js';
-import { NotFoundError } from '../errors.js';
+import { ForbiddenError, NotFoundError } from '../errors.js';
 import { encodeCursor, decodeCursor } from '../utils/cursor.js';
 
 // 댓글 목록에 쓸 필드만 골라서 받는다 — 글쓴이는 번호와 함께 이름과 프로필 사진도 받는다.
@@ -60,4 +60,69 @@ export async function getComments(postId, { limit = 20, cursor }) {
     // 다음 페이지가 있을 때만 커서를 만든다 — 마지막 페이지의 null 은 «여기가 끝» 이라는 뜻이다.
     nextCursor: hasNext ? encodeCursor(page[page.length - 1]) : null,
   };
+}
+
+// 댓글을 단다. 이 주소로 다는 댓글은 모두 원댓글이다.
+export async function createComment(postId, userId, content) {
+  // 게시물이 없으면 404 로 답한다. 목록과 같은 확인이다.
+  const post = await prisma.post.findUnique({ where: { id: postId }, select: { id: true } });
+  if (!post) throw new NotFoundError('POST_NOT_FOUND');
+
+  // 댓글을 넣는 일과 게시물의 댓글 수를 올리는 일은 함께 끝나야 한다.
+  // 이 주소로 다는 댓글은 모두 원댓글이라 숫자를 늘 1 올린다.
+  return prisma.$transaction(async (tx) => {
+    const comment = await tx.comment.create({
+      data: { postId, authorId: userId, content },
+      select: commentFields,
+    });
+
+    const commentCount = await changeCommentCount(tx, postId, 1);
+
+    // 화면이 카드의 «댓글 N개» 를 다시 받지 않고 고칠 수 있게 바뀐 숫자도 함께 보낸다.
+    return { comment: flatten(comment), commentCount };
+  });
+}
+
+// 게시물의 댓글 수는 따로 적어둔 컬럼이라서 원댓글이 늘고 준 만큼 우리가 맞춰준다.
+// SQL 로 직접 고쳐서 updated_at 은 그대로 둔다. 댓글이 달린 것은 게시물을 고친 게 아니다.
+// 트랜잭션 안에서 부르는 함수라 prisma 가 아니라 넘겨받은 tx 로 쓴다.
+async function changeCommentCount(tx, postId, amount) {
+  await tx.$executeRaw`
+    UPDATE posts SET comment_count = comment_count + ${amount} WHERE id = ${postId}`;
+
+  const post = await tx.post.findUnique({ where: { id: postId }, select: { commentCount: true } });
+  if (!post) throw new NotFoundError('POST_NOT_FOUND');
+
+  return post.commentCount;
+}
+
+// 댓글을 지운다. 댓글을 쓴 사람이나 그 댓글이 달린 게시물을 쓴 사람만 지울 수 있다.
+export async function removeComment(postId, commentId, userId) {
+  // 주소의 게시물에 달린 댓글만 찾는다. 번호만으로 찾으면 다른 게시물의 댓글도 찾아져서 숫자를 엉뚱한 게시물에서 내린다.
+  // 누가 지울 수 있는지 보려면 댓글을 쓴 사람과 게시물을 쓴 사람이 필요해서 댓글을 찾을 때 함께 받는다.
+  // 지운 뒤에는 읽을 행이 없으니 응답에 보낼 필드도 여기서 받아 둔다.
+  const comment = await prisma.comment.findUnique({
+    where: { id: commentId, postId },
+    select: { ...commentFields, parentId: true, post: { select: { authorId: true } } },
+  });
+  if (!comment) throw new NotFoundError('COMMENT_NOT_FOUND');
+
+  if (comment.authorId !== userId && comment.post.authorId !== userId) {
+    throw new ForbiddenError('CANNOT_REMOVE_COMMENT');
+  }
+
+  // 지우는 일과 숫자를 내리는 일도 한 묶음이다.
+  return prisma.$transaction(async (tx) => {
+    // 찾은 뒤 지우기 전에 같은 댓글을 지우는 요청이 한 번 더 와서 먼저 끝났을 수 있다(버튼을 두 번 누른 경우).
+    // 지운 행 수로 확인해서 하나도 못 지웠으면 숫자도 고치지 않고 404 로 답한다.
+    const { count } = await tx.comment.deleteMany({ where: { id: commentId } });
+    if (count === 0) throw new NotFoundError('COMMENT_NOT_FOUND');
+
+    // 답글은 세지 않는 숫자라서 답글을 지울 때는 0 만큼 고친다. 숫자는 그대로 두고 지금 값만 읽는다.
+    const commentCount = await changeCommentCount(tx, postId, comment.parentId === null ? -1 : 0);
+
+    // 응답에는 목록과 같은 필드만 보낸다. 원댓글인지와 게시물 주인은 확인에만 썼다.
+    const { parentId, post, ...deleted } = comment;
+    return { comment: flatten(deleted), commentCount };
+  });
 }
