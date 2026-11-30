@@ -28,11 +28,15 @@ export const MESSAGES = {
   POST_NOT_FOUND: '그런 게시물은 없어요',
   USER_NOT_FOUND: '그런 사용자는 없어요',
   POST_OR_USER_NOT_FOUND: '그런 게시물이나 사용자는 없어요',
+  SOCIAL_ACCOUNT_NOT_FOUND: '연결된 소셜 계정이 없어요',
   ROUTE_NOT_FOUND: '그런 주소는 없어요',
   METHOD_NOT_ALLOWED: '이 주소는 그 HTTP 메서드를 받지 않아요',
   USERNAME_TAKEN: '이미 쓰고 있는 사용자 이름이에요',
   EMAIL_TAKEN: '이미 가입한 이메일이에요',
   PHONE_TAKEN: '이미 가입한 휴대폰 번호예요',
+  SOCIAL_ACCOUNT_TAKEN: '이미 다른 계정에 연결된 소셜 계정이에요',
+  PROVIDER_ALREADY_LINKED: '같은 제공자의 계정이 이미 연결돼 있어요',
+  LAST_LOGIN_METHOD: '마지막 로그인 방법은 끊을 수 없어요',
   INTERNAL_ERROR: '서버에서 문제가 생겼어요',
 };
 

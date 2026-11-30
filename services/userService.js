@@ -22,6 +22,12 @@ const TAKEN_BY_INDEX = {
   users_phone_key: 'PHONE_TAKEN',
 };
 
+// 소셜 계정을 이을 때의 UNIQUE 제약 이름 — 어느 제약에 막혔는지에 따라 에러 코드가 다르다.
+const LINK_TAKEN_BY_INDEX = {
+  social_accounts_provider_provider_user_id_key: 'SOCIAL_ACCOUNT_TAKEN',
+  social_accounts_user_id_provider_key: 'PROVIDER_ALREADY_LINKED',
+};
+
 // 휴대폰 번호는 하이픈을 빼고 숫자만 다룬다 — 010-1234-5678 과 01012345678 은 같은 번호다.
 const digitsOnly = (phone) => phone.replaceAll('-', '');
 
@@ -140,6 +146,30 @@ export async function findUserBySocialAccount(provider, providerUserId) {
   return account?.user ?? null;
 }
 
+// 이 사람에게 그 제공자의 소셜 계정이 이어져 있는가 — 한 사람에게 제공자마다 하나라 (사람, 제공자)로 찾는다.
+export async function hasSocialAccount(userId, provider) {
+  const account = await prisma.socialAccount.findUnique({
+    where: { userId_provider: { userId, provider } },
+    select: { id: true },
+  });
+
+  return account !== null;
+}
+
+// 사람에게 소셜 계정을 잇는다 — 사람은 그대로 두고 social_accounts 에 한 행을 넣는다.
+export async function addSocialAccount(userId, { provider, id }) {
+  try {
+    await prisma.socialAccount.create({ data: { userId, provider, providerUserId: id } });
+  } catch (error) {
+    // 확인한 뒤 넣기 전에 다른 요청이 먼저 넣었으면 UNIQUE 제약이 막는다 — 제약 이름으로 어느 쪽인지 구분한다.
+    if (error.code === 'P2002') {
+      const code = LINK_TAKEN_BY_INDEX[error.meta.driverAdapterError.cause.constraint.index];
+      if (code) throw new ConflictError(code);
+    }
+    throw error;
+  }
+}
+
 // 소셜 로그인으로 처음 온 사람을 만든다 — 사람과 소셜 계정을 함께 넣는다(둘 다 들어가거나 둘 다 안 들어간다).
 // 비밀번호는 없고(password_hash 는 NULL), 이메일은 제공자가 확인했다고 한 것만 넣는다.
 export async function createSocialUser({ provider, id, email, emailVerified, name }) {
@@ -163,4 +193,40 @@ export async function createSocialUser({ provider, id, email, emailVerified, nam
   }
 
   throw new ConflictError('USERNAME_TAKEN');
+}
+
+// 이 사람의 로그인 방법 — 비밀번호가 있는지와, 이어진 소셜 계정(이은 차례로). 그 사람이 없으면 null.
+// 해시는 이 함수 안에서만 보고, 돌려줄 때는 «있는지» 만 남긴다.
+export async function getLoginMethods(userId) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      passwordHash: true,
+      socialAccounts: { select: { provider: true, createdAt: true }, orderBy: { createdAt: 'asc' } },
+    },
+  });
+
+  if (!user) return null;
+
+  return { hasPassword: user.passwordHash !== null, socialAccounts: user.socialAccounts };
+}
+
+// 소셜 계정 연결을 끊는다 — 이 사람의 그 제공자 행만 지운다. 지울 행이 없으면 404.
+// 비밀번호도 없고 이어진 소셜 계정이 그것 하나뿐이면 끊지 않는다 — 끊는 순간 이 사람은 들어올 방법이 없다.
+export async function unlinkSocialAccount(userId, provider) {
+  await prisma.$transaction(async (tx) => {
+    // 같은 사람의 끊기 요청이 동시에 와도 한 번에 하나씩 세고 지우게, 그 사람 행을 먼저 잠근다 — 다른 요청은 이 트랜잭션이 끝날 때까지 기다린다.
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+
+    const user = await tx.user.findUnique({
+      where: { id: userId },
+      select: { passwordHash: true, socialAccounts: { select: { provider: true } } },
+    });
+    const providers = user?.socialAccounts.map((account) => account.provider) ?? [];
+
+    if (!providers.includes(provider)) throw new NotFoundError('SOCIAL_ACCOUNT_NOT_FOUND');
+    if (user.passwordHash === null && providers.length === 1) throw new ConflictError('LAST_LOGIN_METHOD');
+
+    await tx.socialAccount.deleteMany({ where: { userId, provider } });
+  });
 }

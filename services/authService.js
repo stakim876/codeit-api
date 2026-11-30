@@ -2,7 +2,7 @@
 import * as userService from './userService.js';
 import * as sessionService from './sessionService.js';
 import * as tokenService from './tokenService.js';
-import { UnauthorizedError } from '../errors.js';
+import { ConflictError, UnauthorizedError } from '../errors.js';
 import { PHONE } from '../schemas/authSchema.js';
 
 // 가입 — 연락처가 휴대폰 번호 모양이면 phone 에, 아니면 email 에 넣는다.
@@ -37,6 +37,34 @@ export async function findOrCreateSocialUser(profile) {
   const user = await userService.findUserBySocialAccount(profile.provider, profile.id);
 
   return user ?? userService.createSocialUser(profile);
+}
+
+// 연결 — 로그인한 사람에게 소셜 계정(어느 제공자의 누구)을 잇는다. 이미 이 사람에게 이어져 있으면 할 일이 없다(다시 눌러도 성공).
+// 이메일은 건드리지 않는다 — 연결은 로그인 방법을 더하는 일이지 프로필을 바꾸는 일이 아니다.
+export async function linkSocialAccount(userId, { provider, id }) {
+  const owner = await userService.findUserBySocialAccount(provider, id);
+
+  if (owner?.id === userId) return;
+  // 다른 사람에게 이어진 소셜 계정은 잇지 않는다 — 그 계정으로 로그인하면 그 사람이 되는 계정이다.
+  if (owner) throw new ConflictError('SOCIAL_ACCOUNT_TAKEN');
+  // 한 사람에게 제공자마다 계정 하나 — 카카오가 이미 있는 사람에게 다른 카카오 계정은 잇지 않는다.
+  if (await userService.hasSocialAccount(userId, provider)) throw new ConflictError('PROVIDER_ALREADY_LINKED');
+
+  await userService.addSocialAccount(userId, { provider, id });
+}
+
+// 내 로그인 방법 — 비밀번호가 있는지와 이어진 소셜 계정. 토큰은 살아 있어도 그 사람이 지워졌으면 401.
+export async function getLoginMethods(userId) {
+  const methods = await userService.getLoginMethods(userId);
+
+  if (!methods) throw new UnauthorizedError('LOGIN_REQUIRED');
+
+  return methods;
+}
+
+// 소셜 계정 연결 끊기 — 로그인한 사람 자신의 연결만 끊는다.
+export function unlinkSocialAccount(userId, provider) {
+  return userService.unlinkSocialAccount(userId, provider);
 }
 
 // 새 토큰 받기 — Refresh 토큰을 새것으로 바꾸고, 그 사람을 다시 찾아 «지금» 역할로 Access 토큰을 만든다.
