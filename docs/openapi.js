@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { postCreateSchema, postListQuerySchema } from '../schemas/postSchema.js';
 import { signupSchema } from '../schemas/authSchema.js';
+import { connectionDropQuerySchema } from '../schemas/devSchema.js';
 import { commentCreateSchema, commentListQuerySchema, replyListQuerySchema } from '../schemas/commentSchema.js';
 import { hashtagPostsQuerySchema } from '../schemas/hashtagSchema.js';
 import { profilePostsQuerySchema, followListQuerySchema } from '../schemas/profileSchema.js';
@@ -259,6 +260,15 @@ export const openapi = {
         },
       },
     },
+    '/api/v2/conversations/unread': {
+      get: {
+        summary: '안 읽은 메시지가 있는 내 대화방 수 - 사이드바의 «메시지» 점',
+        responses: {
+          200: { description: '방 수 - 없으면 0', content: json(data(ref('UnreadConversations'))) },
+          401: { description: '로그인하지 않았거나 토큰의 기한이 지남', content: json(errorOf('LOGIN_REQUIRED', 'TOKEN_EXPIRED')) },
+        },
+      },
+    },
     '/api/v2/conversations/{id}': {
       parameters: [pathParameter('id', '대화방 번호')],
       get: {
@@ -284,7 +294,7 @@ export const openapi = {
         summary: '메시지 이력 - 가장 최근 메시지가 먼저, 내가 지운 시각 뒤의 메시지만',
         parameters: queryParameters(messageListQuerySchema),
         responses: {
-          200: { description: '메시지 한 페이지', content: json(data(ref('MessagePage'))) },
+          200: { description: '메시지 한 페이지 - after 를 주면 그 번호 뒤의 메시지를 오래된 것부터(nextCursor 는 null)', content: json(data(ref('MessagePage'))) },
           400: { description: '쿼리 값이 규칙에 안 맞음', content: json(errorOf('VALIDATION_FAILED', 'INVALID_CURSOR')) },
           401: { description: '로그인하지 않았거나 토큰의 기한이 지남', content: json(errorOf('LOGIN_REQUIRED', 'TOKEN_EXPIRED')) },
           404: { description: '그런 대화방이 없거나 내가 참여한 대화방이 아님 - 둘을 가르지 않는다', content: json(errorOf('CONVERSATION_NOT_FOUND')) },
@@ -296,9 +306,22 @@ export const openapi = {
       patch: {
         summary: '읽음 처리 - 상대가 보낸, 아직 안 읽은 메시지를 모두 읽음으로',
         responses: {
-          200: { description: '읽음으로 바뀐 메시지 수 - 바꿀 것이 없으면 0', content: json(data(ref('ReadResult'))) },
+          200: { description: '읽음으로 바뀐 메시지 수 - 바꿀 것이 없으면 0 · 1 이상이면 상대와 나의 연결에 dm:read { conversationId, readerId }', content: json(data(ref('ReadResult'))) },
           401: { description: '로그인하지 않았거나 토큰의 기한이 지남', content: json(errorOf('LOGIN_REQUIRED', 'TOKEN_EXPIRED')) },
           404: { description: '그런 대화방이 없거나 내가 참여한 대화방이 아님 - 둘을 가르지 않는다', content: json(errorOf('CONVERSATION_NOT_FOUND')) },
+        },
+      },
+    },
+    '/api/v2/dev/connections/{username}': {
+      parameters: [{ name: 'username', in: 'path', required: true, description: '연결을 끊을 사람의 사용자 이름', schema: { type: 'string' } }],
+      delete: {
+        summary: '개발용 - 그 사람의 실시간 연결을 끊고 잠깐 다시 붙지 못하게 한다(NODE_ENV=production 이면 없는 주소)',
+        parameters: queryParameters(connectionDropQuerySchema),
+        responses: {
+          200: { description: '끊은 연결 수와 막은 초', content: json(data({ type: 'object', properties: { closedCount: { type: 'integer' }, blockedSeconds: { type: 'integer' } } })) },
+          400: { description: 'seconds 가 0~60 의 정수가 아님', content: json(errorOf('VALIDATION_FAILED')) },
+          401: { description: '로그인하지 않았거나 토큰의 기한이 지남', content: json(errorOf('LOGIN_REQUIRED', 'TOKEN_EXPIRED')) },
+          404: { description: '그런 사용자 이름이 없음', content: json(errorOf('USER_NOT_FOUND')) },
         },
       },
     },
@@ -477,6 +500,13 @@ export const openapi = {
           lastMessageAt: { type: 'string', format: 'date-time', description: '가장 최근 메시지를 보낸 시각 - 목록은 이 시각이 늦은 방부터 준다. 메시지가 없으면 만든 시각' },
           otherUser: ref('ConversationPerson'),
           lastMessage: { oneOf: [ref('LastMessage'), { type: 'null' }], description: '가장 최근 메시지 - 메시지가 없으면 null' },
+          unreadCount: { type: 'integer', description: '내가 안 읽은 메시지 수 - 상대가 보냈고 아직 안 읽었고 내가 지운 시각 뒤에 온 것' },
+        },
+      },
+      UnreadConversations: {
+        type: 'object',
+        properties: {
+          conversationCount: { type: 'integer', description: '안 읽은 메시지가 있는 내 대화방 수' },
         },
       },
       LastMessage: {
