@@ -1,15 +1,15 @@
 /*
-  복습: 로그인과 회원가입 본문 규칙
-  핵심: 로그인은 username 하나다. 가입은 이메일 또는 휴대폰, 성명, 사용자 이름, 8자 이상 비밀번호다. 중복 확인은 type과 value다.
-  이유: 비밀번호는 규칙만 검사하고 저장하지 않는다. 연락처는 이메일 형식이거나 010 번호여야 한다.
-  실행: 이름이 없거나 빈 문자열이면 validateBody가 400을 만든다. 사용자 이름은 영문, 숫자, 밑줄, 마침표만 되고 30자까지다.
-  활용: POST /api/auth/login, POST /api/auth/signup, GET /api/auth/check-duplicate가 이 스키마를 쓴다.
+  복습: 가입과 로그인 본문 규칙
+  핵심: 가입은 이메일이나 휴대폰, 이름, 사용자 이름, 비밀번호를 검사한다. 해시는 이 스키마 밖에서 만든다.
+  이유: 스키마는 요청에 실린 원문만 보고, 저장 모양은 서비스가 정한다.
+  실행: signupSchema와 loginSchema를 validateBody가 쓴다.
+  활용: 비밀번호가 규칙에 맞지 않으면 400이다.
 */
 
 // ~/instagram-api/schemas/authSchema.js
 import { z } from 'zod';
 
-// 아직 비밀번호가 없다 — 이름 하나만 받는다.
+// 로그인은 아직 비밀번호를 확인하지 않는다 — 이름 하나만 받는다.
 export const loginSchema = z.object({
   username: z.string().min(1),
 });
@@ -17,7 +17,7 @@ export const loginSchema = z.object({
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const PHONE = /^010-?\d{4}-?\d{4}$/;
 
-// 비밀번호도 받아서 규칙을 검사하지만, 저장은 하지 않는다.
+// 비밀번호도 받아서 규칙을 검사한다. 저장할 때는 userService 가 해시로 바꾼다.
 export const signupSchema = z.object({
   emailOrPhone: z
     .string()

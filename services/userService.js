@@ -1,12 +1,13 @@
 /*
-  복습: 사용자를 만들고 찾을 때 연락처를 맞추기
-  핵심: 휴대폰 번호는 하이픈을 뺀 숫자로 저장하고 찾는다. 이미 있으면 409다.
-  이유: 라우트에서만 번호를 맞추면, 서비스를 직접 부르는 스크립트는 같은 번호의 계정을 둘 만든다.
-  실행: createUser와 isTaken이 번호를 맞춘 뒤 테이블을 본다.
-  활용: lab/p3-36/add-user.js가 이 서비스를 바로 부른다.
+  복습: 사용자 저장과 비밀번호 해시
+  핵심: 휴대폰 번호는 숫자만 저장한다. 비밀번호는 bcrypt 해시로만 둔다.
+  이유: 비밀번호 원문을 테이블에 두면 그 표가 새는 순간 계정이 열린다.
+  실행: createUser는 해시를 받고, 같은 연락처는 409다.
+  활용: 가입 요청은 컨트롤러가 해시를 만들어 이 서비스에 넘긴다.
 */
 
 // ~/instagram-api/services/userService.js
+import bcrypt from 'bcrypt';
 import { prisma } from '../db.js';
 import { ConflictError } from '../errors.js';
 
@@ -23,6 +24,9 @@ const TAKEN_BY_INDEX = {
 // 휴대폰 번호는 하이픈을 빼고 숫자만 다룬다 — 010-1234-5678 과 01012345678 은 같은 번호다.
 const digitsOnly = (phone) => phone.replaceAll('-', '');
 
+// 비밀번호를 해시할 때의 cost — 하나 올리면 해시 한 번에 걸리는 시간이 두 배가 된다.
+const PASSWORD_COST = 12;
+
 export function findUserByUsername(username) {
   return prisma.user.findUnique({ where: { username }, select: userFields });
 }
@@ -31,12 +35,15 @@ export function findUserById(id) {
   return prisma.user.findUnique({ where: { id }, select: userFields });
 }
 
-export async function createUser(data) {
+export async function createUser({ password, ...data }) {
   // 누가 부르든(가입 API · 관리자 스크립트) 저장하기 전에 번호를 같은 모양으로 맞춘다.
   const user = data.phone === undefined ? data : { ...data, phone: digitsOnly(data.phone) };
+  // 비밀번호도 누가 부르든 받은 글자 그대로 넣지 않는다 — bcrypt 해시로 바꿔 넣는다.
+  // 비밀번호 없이 부르면 해시도 없다(password_hash 는 NULL).
+  const passwordHash = password === undefined ? undefined : await bcrypt.hash(password, PASSWORD_COST);
 
   try {
-    return await prisma.user.create({ data: user, select: userFields });
+    return await prisma.user.create({ data: { ...user, passwordHash }, select: userFields });
   } catch (error) {
     // 사용자 이름·이메일·휴대폰 번호 가운데 하나라도 이미 있으면 UNIQUE 제약이 막는다.
     // 데이터베이스가 알려 준 제약 이름으로 어느 컬럼이 겹쳤는지 구분한다.
