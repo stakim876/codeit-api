@@ -15,9 +15,11 @@ import postsRouter from './routes/posts.js';
 import likesRouter from './routes/likes.js';
 import authRouter from './routes/auth.js';
 import uploadsRouter from './routes/uploads.js';
-import { HttpError } from './errors.js';
+import { HttpError, NotFoundError } from './errors.js';
+import { sendError } from './responses.js';
 import { logger } from './middlewares/logger.js';
 import { privateNoCache } from './middlewares/cache.js';
+import { apiVersion } from './middlewares/version.js';
 import swaggerUi from 'swagger-ui-express';
 import { openapi } from './docs/openapi.js';
 
@@ -28,6 +30,8 @@ const allowedOrigins = process.env.CORS_ORIGIN.split(',').map((one) => one.trim(
 app.use(logger);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: allowedOrigins }));
+// 새 주소로 온 요청이라는 것을 본문을 읽기 전에 적어 둔다 — 본문을 못 읽은 실패도 새 형식으로 답하려고.
+app.use('/api/v2', apiVersion(2));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -39,12 +43,19 @@ app.get('/', (req, res) => {
   res.send('인스타그램 서버가 살아 있어요');
 });
 
+// API 라우터 넷을 라우터 하나로 모은다 — 같은 API 를 두 주소에 붙이려고.
+const api = express.Router();
+api.use('/posts', postsRouter);
+api.use('/posts/:id/likes', likesRouter);
+api.use('/auth', authRouter);
+api.use('/uploads', uploadsRouter);
+
 // API 응답은 받아 둬도 되지만, 쓸 때마다 서버에 확인하게 한다.
 app.use('/api', privateNoCache);
-app.use('/api/posts', postsRouter);
-app.use('/api/posts/:id/likes', likesRouter);
-app.use('/api/auth', authRouter);
-app.use('/api/uploads', uploadsRouter);
+// 새 주소 — 버전은 위에서 적어 두었다.
+app.use('/api/v2', api);
+// 옛 주소 — 이미 나간 화면들이 쓰는 주소라 그대로 둔다.
+app.use('/api', api);
 
 // API 문서 — 사람은 /api/docs 화면으로, 프로그램은 /api/openapi.json 으로 읽는다.
 app.get('/api/openapi.json', (req, res) => {
@@ -52,8 +63,9 @@ app.get('/api/openapi.json', (req, res) => {
 });
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
-app.use((req, res) => {
-  res.status(404).json({ message: '그런 주소는 없어요' });
+// 어느 라우트도 답하지 않은 요청 — 에러 미들웨어에 넘겨 다른 실패와 같은 형식으로 답한다.
+app.use((req, res, next) => {
+  next(new NotFoundError('ROUTE_NOT_FOUND'));
 });
 
 app.use((err, req, res, next) => {
@@ -63,19 +75,18 @@ app.use((err, req, res, next) => {
   }
 
   if (err instanceof HttpError) {
-    const body = { message: err.message };
-    if (err.details) body.details = err.details;
-    res.status(err.status).json(body);
+    sendError(req, res, err);
     return;
   }
 
+  // express.json() 이 본문을 읽지 못했다 — 상태 코드(400 · 413 …)는 그 에러에 들어 있다.
   if (err.status) {
-    res.status(err.status).json({ message: '보낸 내용을 읽을 수 없어요' });
+    sendError(req, res, new HttpError(err.status, 'INVALID_BODY'));
     return;
   }
 
   console.error(err);
-  res.status(500).json({ message: '서버에서 문제가 생겼어요' });
+  sendError(req, res, new HttpError(500, 'INTERNAL_ERROR'));
 });
 
 const PORT = process.env.PORT ?? 3000;
