@@ -1,6 +1,6 @@
 // ~/instagram-api/services/commentService.js
 import { prisma } from '../db.js';
-import { ForbiddenError, NotFoundError } from '../errors.js';
+import { BadRequestError, ForbiddenError, NotFoundError } from '../errors.js';
 import { encodeCursor, decodeCursor } from '../utils/cursor.js';
 
 // 댓글 목록에 쓸 필드만 골라서 받는다 — 글쓴이는 번호와 함께 이름과 프로필 사진도 받는다.
@@ -46,7 +46,8 @@ export async function getComments(postId, { limit = 20, cursor }) {
       // 커서가 오면 «그 댓글 다음» 부터다. 커서의 값만 쓰므로 그 댓글이 지워졌어도 이어진다.
       ...(cursor ? afterCursor(decodeCursor(cursor)) : {}),
     },
-    select: commentFields,
+    // 원댓글마다 달린 답글은 받지 않고 개수만 센다. 답글은 답글 목록 주소로 따로 받는다.
+    select: { ...commentFields, _count: { select: { replies: true } } },
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: limit + 1,
   });
@@ -55,30 +56,74 @@ export async function getComments(postId, { limit = 20, cursor }) {
   const page = comments.slice(0, limit);
 
   return {
-    items: page.map(flatten),
+    // 센 개수는 _count 안에 들어 있어서 replyCount 로 꺼내 둔다.
+    items: page.map(({ _count, ...comment }) => ({ ...flatten(comment), replyCount: _count.replies })),
     hasNext,
     // 다음 페이지가 있을 때만 커서를 만든다 — 마지막 페이지의 null 은 «여기가 끝» 이라는 뜻이다.
     nextCursor: hasNext ? encodeCursor(page[page.length - 1]) : null,
   };
 }
 
-// 댓글을 단다. 이 주소로 다는 댓글은 모두 원댓글이다.
-export async function createComment(postId, userId, content) {
+// 원댓글 하나에 달린 답글을 받는다. 답글도 오래된 것부터 보여 준다.
+// 답글은 parentId 에 원댓글 번호가 들어 있는 댓글이다.
+export async function getReplies(postId, commentId, { limit = 3, cursor }) {
+  // 주소의 게시물에 달린 댓글인지 먼저 확인한다. 없는 댓글과 답글이 없는 원댓글(빈 목록)을 구별한다.
+  const comment = await prisma.comment.findUnique({ where: { id: commentId, postId }, select: { parentId: true } });
+  if (!comment) throw new NotFoundError('COMMENT_NOT_FOUND');
+
+  // 답글은 원댓글에만 달린다. 답글 번호로 물으면 400 으로 알린다.
+  if (comment.parentId !== null) throw new BadRequestError('REPLY_HAS_NO_REPLIES');
+
+  const replies = await prisma.comment.findMany({
+    where: {
+      parentId: commentId,
+      // 커서는 원댓글 목록과 같은 꼴이라서 «그 답글 다음» 도 같은 조건으로 찾는다.
+      ...(cursor ? afterCursor(decodeCursor(cursor)) : {}),
+    },
+    select: commentFields,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    take: limit + 1,
+  });
+
+  const hasNext = replies.length > limit;
+  const page = replies.slice(0, limit);
+
+  return {
+    items: page.map(flatten),
+    hasNext,
+    nextCursor: hasNext ? encodeCursor(page[page.length - 1]) : null,
+  };
+}
+
+// 댓글을 단다. parentId 가 있으면 그 원댓글에 다는 답글이다.
+export async function createComment(postId, userId, content, parentId) {
   // 게시물이 없으면 404 로 답한다. 목록과 같은 확인이다.
   const post = await prisma.post.findUnique({ where: { id: postId }, select: { id: true } });
   if (!post) throw new NotFoundError('POST_NOT_FOUND');
 
-  // 댓글을 넣는 일과 게시물의 댓글 수를 올리는 일은 함께 끝나야 한다.
-  // 이 주소로 다는 댓글은 모두 원댓글이라 숫자를 늘 1 올린다.
+  if (parentId !== undefined) {
+    // 주소의 게시물에 달린 댓글에만 답글을 단다. 번호만으로 찾으면 다른 게시물의 댓글에도 답글이 달린다.
+    const parent = await prisma.comment.findUnique({ where: { id: parentId, postId }, select: { parentId: true } });
+    if (!parent) throw new NotFoundError('COMMENT_NOT_FOUND');
+
+    // 답글에는 답글을 달 수 없다. 댓글은 원댓글과 답글 두 단까지다.
+    if (parent.parentId !== null) throw new BadRequestError('CANNOT_REPLY_TO_REPLY');
+  }
+
+  // 댓글을 넣는 일과 게시물의 댓글 수를 고치는 일은 함께 끝나야 한다.
   return prisma.$transaction(async (tx) => {
     const comment = await tx.comment.create({
-      data: { postId, authorId: userId, content },
+      data: { postId, authorId: userId, content, parentId },
       select: commentFields,
     });
 
-    const commentCount = await changeCommentCount(tx, postId, 1);
+    // 답글은 게시물의 댓글 수에 세지 않는다. 답글이면 0 만큼 고쳐서 지금 숫자만 읽는다.
+    const commentCount = await changeCommentCount(tx, postId, parentId === undefined ? 1 : 0);
 
     // 화면이 카드의 «댓글 N개» 를 다시 받지 않고 고칠 수 있게 바뀐 숫자도 함께 보낸다.
+    // 원댓글에는 목록처럼 답글 수를 함께 싣는다. 방금 단 원댓글이라 답글은 아직 없다.
+    if (parentId === undefined) return { comment: { ...flatten(comment), replyCount: 0 }, commentCount };
+
     return { comment: flatten(comment), commentCount };
   });
 }
