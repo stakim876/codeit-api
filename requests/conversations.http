@@ -1,0 +1,138 @@
+### jaehoon으로 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "jaehoon",
+  "password": "jaehoon1234"
+}
+
+### nayeon과의 대화방 열기
+POST http://localhost:3000/api/v2/conversations
+Content-Type: application/json
+
+{
+  "username": "nayeon"
+}
+
+### 없는 사람과의 대화방 열기
+POST http://localhost:3000/api/v2/conversations
+Content-Type: application/json
+
+{
+  "username": "nobody"
+}
+
+### 나 자신과의 대화방 열기
+POST http://localhost:3000/api/v2/conversations
+Content-Type: application/json
+
+{
+  "username": "jaehoon"
+}
+
+### nayeon으로 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "nayeon",
+  "password": "nayeon1234"
+}
+
+### jaehoon과의 대화방 열기
+POST http://localhost:3000/api/v2/conversations
+Content-Type: application/json
+
+{
+  "username": "jaehoon"
+}
+
+### jaehoon으로 다시 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "jaehoon",
+  "password": "jaehoon1234"
+}
+
+### 내 대화방 목록
+GET http://localhost:3000/api/v2/conversations
+
+### 내 대화방 목록 - 2개씩
+# @name firstConversations
+GET http://localhost:3000/api/v2/conversations?limit=2
+
+### 내 대화방 목록 - 다음 2개
+GET http://localhost:3000/api/v2/conversations?limit=2&cursor={{firstConversations.data.nextCursor}}
+
+### nayeon과의 대화방 메시지
+GET http://localhost:3000/api/v2/conversations/1/messages
+
+### nayeon과의 대화방 메시지 - 2개씩
+# @name firstMessages
+GET http://localhost:3000/api/v2/conversations/1/messages?limit=2
+
+### nayeon과의 대화방 메시지 - 그 앞 2개
+GET http://localhost:3000/api/v2/conversations/1/messages?limit=2&cursor={{firstMessages.data.nextCursor}}
+
+### 없는 대화방의 메시지
+GET http://localhost:3000/api/v2/conversations/999/messages
+
+### dahye로 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "dahye",
+  "password": "dahye1234"
+}
+
+### jaehoon과 nayeon의 대화방 메시지
+GET http://localhost:3000/api/v2/conversations/1/messages
+
+### nayeon으로 다시 로그인
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "nayeon",
+  "password": "nayeon1234"
+}
+
+### jaehoon과의 대화방 읽음
+PATCH http://localhost:3000/api/v2/conversations/1/messages/read
+
+### jaehoon으로 로그인 - 지우기
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "jaehoon",
+  "password": "jaehoon1234"
+}
+
+### nayeon과의 대화방 지우기
+DELETE http://localhost:3000/api/v2/conversations/1
+
+### 지운 뒤 내 대화방 목록
+GET http://localhost:3000/api/v2/conversations
+
+### 지운 뒤 nayeon과의 대화방 메시지
+GET http://localhost:3000/api/v2/conversations/1/messages
+
+### nayeon으로 로그인 - 지우기
+POST http://localhost:3000/api/v2/auth/login
+Content-Type: application/json
+
+{
+  "username": "nayeon",
+  "password": "nayeon1234"
+}
+
+### jaehoon과의 대화방 메시지 - nayeon 쪽
+GET http://localhost:3000/api/v2/conversations/1/messages
+
+### jaehoon과의 대화방 지우기 - nayeon 쪽
+DELETE http://localhost:3000/api/v2/conversations/1
