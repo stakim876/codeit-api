@@ -1,3 +1,11 @@
+/*
+  복습: 비밀번호를 바꾸면 토큰 버전 올리기
+  핵심: giveToken이 member.tokenVersion을 ver로 담고, requireMember는 payload.ver가 지금 버전과 다르면 401이다.
+  이유: 서버가 토큰마다 행을 두지 않아도 버전을 올리면 다른 기기의 옛 토큰이 한꺼번에 끊긴다.
+  실행: 4012번의 POST /password는 새 clubToken을 주고, 바꾸기 전의 토큰으로 GET /me는 401이다. 지금 비밀번호가 틀리면 400이다.
+  활용: practice3.js의 revoked Map은 토큰 하나의 jti만 막고, 이 파일은 회원의 모든 옛 토큰을 막는다.
+*/
+
 // ~/instagram-api/lab/p3-42/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

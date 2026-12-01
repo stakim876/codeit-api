@@ -1,3 +1,11 @@
+/*
+  복습: 프로필 사진을 지우면 기록과 파일도 치운다.
+  핵심: DELETE /api/users/:username/photo는 profileUserId가 그 사람인 upload를 splice하고 files.delete한다.
+  이유: sujin의 바깥 주소는 uploads에 없어서 기록 없이 profileImage만 null이 된다.
+  실행: 응답은 profileImage가 null이고 4001에서 기다린다.
+  활용: practice1.js가 같은 upload의 profileUserId를 채워 사진을 건다.
+*/
+
 // ~/instagram-api/lab/p3-59/homework1.js
 import path from 'node:path';
 import express from 'express';

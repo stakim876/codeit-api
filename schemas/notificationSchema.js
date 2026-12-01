@@ -1,3 +1,11 @@
+/*
+  복습: 알림 목록 쿼리
+  핵심: limit은 1~50이고 없으면 20이다. cursor는 앞 응답 그대로다.
+  이유: 알림도 시각과 번호 커서라, 푼 값 검사는 커서 함수가 한다. 스키마는 문자열인지만 본다.
+  실행: notificationListQuerySchema를 GET /notifications가 쓴다.
+  활용: 알림 패널이 다음 페이지에 nextCursor를 그대로 보낸다.
+*/
+
 // ~/instagram-api/schemas/notificationSchema.js
 import { z } from 'zod';
 

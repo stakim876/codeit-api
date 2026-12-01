@@ -1,3 +1,11 @@
+/*
+  복습: 가입, 로그인, 토큰 쿠키, 소셜 콜백
+  핵심: Access와 Refresh는 httpOnly 쿠키에 담고, Refresh는 /api/v2/auth로만 간다. 연결 쿠키가 있으면 소셜 콜백은 로그인이 아니라 계정 연결이다.
+  이유: 쿠키가 Access보다 먼저 사라지면 기한 만료와 비로그인을 구분하지 못한다. 브라우저가 연 소셜 주소는 JSON 대신 보던 화면으로 보낸다.
+  실행: login과 reissue는 쿠키를 심고, logout은 쿠키를 지운다. socialCallback은 next 경로로 redirect한다.
+  활용: routes/auth.js가 이 함수들을 주소에 붙인다.
+*/
+
 // ~/instagram-api/controllers/authController.js
 import * as authService from '../services/authService.js';
 import * as userService from '../services/userService.js';

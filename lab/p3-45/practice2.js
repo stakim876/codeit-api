@@ -1,3 +1,11 @@
+/*
+  복습: 소셜 계정은 제공자와 id로만 찾기
+  핵심: findOrCreate가 provider와 providerUserId가 같은 socialAccounts만 찾고, 확인된 이메일이 이미 있으면 에러를 던진다.
+  이유: 이메일로 기존 회원에 붙이면 그 메일을 받은 소셜 계정이 남의 회원이 된다.
+  실행: google 100은 처음엔 새로 만들고 두 번째는 «다시 옴»이며, jaehoon@example.com은 «이미 가입한 이메일이에요»다.
+  활용: homework1.js의 findOrCreateMember가 이 기준을 인가 서버 콜백에 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-45/practice2.js
 
 // 우리 서비스의 사람 — 1번 jaehoon 은 이메일과 비밀번호로 가입해 둔 사람이다.

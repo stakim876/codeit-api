@@ -1,3 +1,11 @@
+/*
+  복습: 프로필 그리드와 팔로우 목록 쿼리
+  핵심: 그리드는 기본 12, 팔로워와 팔로잉은 기본 20이다. 둘 다 limit 1~50과 커서다.
+  이유: 그리드는 해시태그 칸과 같고, 사람 목록은 한 화면에 들어가는 수가 달라 기본만 다르다.
+  실행: profilePostsQuerySchema와 followListQuerySchema를 profiles 라우터가 쓴다.
+  활용: 프로필 화면이 게시물 칸과 팔로워 목록을 커서로 잇는다.
+*/
+
 // ~/instagram-api/schemas/profileSchema.js
 import { z } from 'zod';
 

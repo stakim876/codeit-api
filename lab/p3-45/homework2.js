@@ -1,3 +1,11 @@
+/*
+  복습: 처음 온 사람에게 별명을 받은 뒤에 가입시키기
+  핵심: /callback이 pending이면 pendings와 labPending 쿠키를 두고, POST /nickname이 2자에서 10자일 때만 createMember한다.
+  이유: 제공자 이름으로 바로 회원을 만들면 별명이 비거나 겹친 채로 가입이 끝난다.
+  실행: 4002번에서 처음 온 사람은 /nickname 폼을 보고, 짧은 별명은 400, 있는 별명은 409, 성공은 /me다.
+  활용: homework1.js는 별명을 묻지 않고 이메일 앞부분으로 바로 회원을 만든다.
+*/
+
 // ~/instagram-api/lab/p3-45/homework2.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

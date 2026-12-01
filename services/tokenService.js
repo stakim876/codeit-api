@@ -1,3 +1,11 @@
+/*
+  복습: Access 토큰을 만들고 확인하기
+  핵심: 토큰에는 sub, sid, role을 담고 HS256으로 서명한다. 기한은 ACCESS_TOKEN_SECONDS가 있으면 그 초, 없으면 15분이다.
+  이유: 알고리즘을 토큰 헤더에 맡기면 alg를 none으로 바꿀 수 있다. 비밀키가 없을 때 서버가 떠 있으면 로그인이 될 때까지 모른다.
+  실행: createAccessToken이 서명하고 verifyAccessToken이 서명과 기한을 본다. 기한만 지나면 에러 이름이 TokenExpiredError다.
+  활용: requireLogin과 소셜 연결 확인, Socket.IO 연결이 verifyAccessToken을 부른다.
+*/
+
 // ~/instagram-api/services/tokenService.js
 import jwt from 'jsonwebtoken';
 

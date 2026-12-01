@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰를 달고 지울 때 태그 수를 맞추고 인기 태그 셋을 보낸다.
+  핵심: byPopular는 reviewCount가 큰 태그가 먼저고, GET /api/tags/popular는 앞에서 셋만 자른다.
+  이유: 태그가 달린 리뷰를 지울 때 reviewCount를 내리지 않으면 인기 순위가 틀린다.
+  실행: POST는 201과 review를, DELETE /api/reviews/:id는 204를 4001에서 준다.
+  활용: practice2.js의 syncTags가 고칠 때도 같은 addTags와 removeTags를 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-56/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

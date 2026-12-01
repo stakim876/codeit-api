@@ -1,3 +1,11 @@
+/*
+  복습: 알림 목록을 번호 커서로 다섯 개씩 준다.
+  핵심: GET /api/notifications는 cursor의 id보다 작은 notices를 최근 순으로 LIMIT 5만큼 1초 뒤에 준다.
+  이유: 화면이 느린 답을 기다리는 동안 터미널에 method와 originalUrl이 찍힌다.
+  실행: PATCH /api/notifications/:id/read는 없으면 404, 있으면 id와 isRead true를 4069에서 준다.
+  활용: homework1.js가 같은 목록에 모두 읽기 PATCH를 4070에 더한다.
+*/
+
 // ~/instagram-api/lab/p3-68/notice-server.js
 import express from 'express';
 import cors from 'cors';

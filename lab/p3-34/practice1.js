@@ -1,3 +1,11 @@
+/*
+  복습: 옛 검색어 q를 keyword로 받기
+  핵심: legacyQuery가 req.query.q를 res.locals.keyword에 담고, 라우트는 keyword만 본다.
+  이유: req.query는 읽을 때마다 주소에서 다시 만들어져서 바꾼 값을 거기에 남겨 둘 수 없다.
+  실행: 4001번의 /api/members/search?q=민은 사용자 이름이나 이름에 민이 든 회원 배열이다.
+  활용: practice2의 findMember도 찾은 회원을 res.locals.member에 담아 다음 핸들러가 읽게 한다.
+*/
+
 // ~/instagram-api/lab/p3-34/practice1.js
 import express from 'express';
 

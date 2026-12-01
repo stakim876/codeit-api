@@ -1,3 +1,11 @@
+/*
+  복습: 세션이 끝나는 때 둘 중 이른 쪽
+  핵심: endsAt은 session.expiresAt과 createdAt에 SESSION_MAX_LIFETIME을 더한 시각 중 작은 쪽이다.
+  이유: 7일마다 새 토큰으로 미는 expiresAt만 보면 로그인을 30일보다 길게 유지할 수 있다.
+  실행: jaehoon(userId 2)의 세션마다 id 앞 8자, 서울 시각, «30일» 또는 «7일 동안 새 토큰을 안 받으면»이 찍힌다.
+  활용: homework2.js의 GET /sessions가 endsAt을 이 작은 값으로 응답에 넣는다.
+*/
+
 // ~/instagram-api/lab/p3-44/practice2.js
 import { prisma } from '../../db.js';
 import { SESSION_MAX_LIFETIME } from '../../services/sessionService.js';

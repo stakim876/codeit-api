@@ -1,3 +1,11 @@
+/*
+  복습: 세션 표 없이 쿠키에 JWT 담기
+  핵심: POST /login이 member.id를 subject로 jwt.sign하고 clubToken 쿠키의 maxAge를 TOKEN_LIFETIME 30분으로 둔다.
+  이유: 서버가 토큰을 적어 두지 않으면 로그아웃은 clearCookie만 하고, 회원 번호만 토큰에 담아 이메일을 넣지 않는다.
+  실행: 4011번의 로그인 뒤 GET /me는 { email }이고, POST /logout 뒤의 같은 쿠키는 401이다.
+  활용: homework2.js가 이 토큰에 ver를 넣어 비밀번호를 바꾸면 옛 토큰을 거절한다.
+*/
+
 // ~/instagram-api/lab/p3-42/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

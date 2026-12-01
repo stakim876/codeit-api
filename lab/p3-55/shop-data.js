@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰와 판매자 답변이 한 배열에 있는 데이터다.
+  핵심: reviews의 parentId가 null이면 리뷰이고, 13번부터 18번은 답변이다.
+  이유: 답변은 reviewCount에 안 세서 1번 상품의 reviewCount는 8이다.
+  실행: practice1.js와 practice2.js, homework2.js가 이 parentId로 리뷰와 답변을 가른다.
+  활용: 1번 리뷰에는 13, 14, 15, 16 네 개의 답변이 달린다.
+*/
+
 // ~/instagram-api/lab/p3-55/shop-data.js
 // 리뷰 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 

@@ -1,3 +1,11 @@
+/*
+  복습: 다른 사이트로 보내는 쿠키와 같은 출처 프록시를 비교한다.
+  핵심: API의 /api/login은 SameSite Lax가 기본이고, sameSite=none이면 None과 Secure를 4077에 굽는다.
+  이유: 브라우저는 localhost:4076과 127.0.0.1:4077을 다른 사이트로 본다.
+  실행: 화면 서버의 /api는 fetch로 4077에 넘기고 Set-Cookie를 그대로 4076에 붙인다.
+  활용: public/cookie-site.js가 credentials include로 직접 4077과 같은 출처를 눌러 본다.
+*/
+
 // ~/instagram-api/lab/p3-70/cookie-site.js
 import { fileURLToPath } from 'node:url';
 import express from 'express';

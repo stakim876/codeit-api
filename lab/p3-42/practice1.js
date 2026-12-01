@@ -1,3 +1,11 @@
+/*
+  복습: 수업 서버에 묻지 않고 JWT만 확인하기
+  핵심: requireToken이 Authorization의 Bearer 뒤를 jwt.verify로 HS256과 JWT_SECRET에 맞춘 뒤 sub를 userId로 둔다.
+  이유: 서명한 토큰은 수업 서버의 세션 표 없이도 누가 보냈는지와 기한을 확인할 수 있다.
+  실행: 4001번의 GET /notices는 누구나 보고, 토큰 없는 POST /notices는 401이다.
+  활용: check-tokens.js가 수업 서버 /api/v2/auth/me에 망가진 토큰을 보내 같은 검증이 거절하는지 본다.
+*/
+
 // ~/instagram-api/lab/p3-42/practice1.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

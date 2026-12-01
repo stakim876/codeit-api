@@ -1,3 +1,11 @@
+/*
+  복습: 토큰 만료로 거절되면 재발급 뒤 다시 연결한다.
+  핵심: connect_error에서 error.data.code가 TOKEN_EXPIRED일 때만 reissue 후 socket.connect한다.
+  이유: autoConnect가 false라 로그인 전에 열면 쿠키가 없어 거절된다.
+  실행: #login이 sujin으로 POST /api/login한 뒤 연결되고, notice 글자는 #notices에 붙는다.
+  활용: notice-server.js의 io.use가 그 code를 4079에서 내려 준다.
+*/
+
 // ~/instagram-api/lab/p3-70/public/practice2.js
 const log = (line) => {
   document.querySelector('#log').textContent += `${line}\n`;

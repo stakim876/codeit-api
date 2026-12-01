@@ -1,3 +1,11 @@
+/*
+  복습: 관리자 삭제 전에 지금 역할을 다시 보기
+  핵심: requireAdmin이 토큰 role이 ADMIN이면 localhost:3000/api/v2/auth/me의 data.role을 다시 확인한다.
+  이유: 토큰을 준 뒤에 역할을 내려도 기한이 남은 토큰에는 옛 ADMIN이 남아 있다.
+  실행: 4003번에서 수업 서버가 꺼져 있으면 DELETE는 503이고, 지금 역할이 USER면 403이다.
+  활용: homework2.js의 requireAdmin이 막힌 시도까지 auditLog에 DENIED로 남긴다.
+*/
+
 // ~/instagram-api/lab/p3-43/practice3.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

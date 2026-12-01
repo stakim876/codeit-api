@@ -1,3 +1,11 @@
+/*
+  복습: 마지막 로그인 방법은 끊지 않기
+  핵심: DELETE /me/social-accounts/:provider는 providersOf(memberId).length가 1이면 409를 보낸다.
+  이유: 이 서버 회원에게 비밀번호가 없어, 소셜 계정 하나까지 지우면 다시 들어올 방법이 없다.
+  실행: 4002번의 GET /me/login-methods는 providers 배열이고, 하나뿐인 제공자의 DELETE는 409이다.
+  활용: unlink-race.js가 수업 서버에서 구글과 카카오 끊기를 동시에 보내 이 마지막 하나 규칙을 확인한다.
+*/
+
 // ~/instagram-api/lab/p3-48/practice2.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

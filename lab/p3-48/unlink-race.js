@@ -1,3 +1,11 @@
+/*
+  복습: 소셜 계정 둘을 동시에 끊기
+  핵심: authService.startSession으로 만든 accessToken으로 DELETE /api/v2/auth/social-accounts/google과 kakao를 Promise.all로 보낸다.
+  이유: 남은 개수를 요청마다 따로 세면 둘 다 마지막이 아니라고 보고 둘 다 지운다.
+  실행: 수업 서버가 떠 있으면 두 status와 «남은 소셜 계정» 개수가 찍히고, 꺼져 있으면 ECONNREFUSED 안내 뒤 시험 사용자를 지운다.
+  활용: practice2.js의 409는 메모리 목록에서 같은 마지막 하나를 막고, 이 파일은 수업 서버의 그 규칙을 동시에 두드린다.
+*/
+
 // ~/instagram-api/lab/p3-48/unlink-race.js
 import { prisma } from '../../db.js';
 import * as authService from '../../services/authService.js';

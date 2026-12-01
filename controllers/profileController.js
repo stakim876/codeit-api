@@ -1,3 +1,11 @@
+/*
+  복습: 프로필 헤더, 그리드, 팔로우, 팔로워 목록
+  핵심: 팔로우 여부는 로그인한 사람 기준이고, 누가 팔로우하는지도 그 번호다.
+  이유: 팔로우하는 사람을 본문으로 받으면 다른 사람 이름으로 팔로우할 수 있다.
+  실행: show는 헤더, posts는 그리드, follow와 unfollow는 멱등 상태, followers와 following은 커서 목록이다.
+  활용: routes/profiles.js의 /:username 아래 주소가 부른다.
+*/
+
 // ~/instagram-api/controllers/profileController.js
 import * as userService from '../services/userService.js';
 import * as postService from '../services/postService.js';

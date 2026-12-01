@@ -1,3 +1,11 @@
+/*
+  복습: 구글 로그인 설정
+  핵심: 구글 userinfo의 sub가 계정 id다. email_verified가 true일 때만 확인된 이메일이다. 계정 선택은 select_account다.
+  이유: 이메일은 바뀔 수 있어 사람을 찾는 기준이 아니다. sub는 그 계정의 바뀌지 않는 값이다.
+  실행: createSocialStrategy에 구글 주소와 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET을 넣는다.
+  활용: app.js가 passport.use('google', googleStrategy)로 등록한다.
+*/
+
 // ~/instagram-api/strategies/google.js
 import { createSocialStrategy } from './createSocialStrategy.js';
 

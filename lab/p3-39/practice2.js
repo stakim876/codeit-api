@@ -1,3 +1,11 @@
+/*
+  복습: 이 컴퓨터에서 bcrypt cost 고르기
+  핵심: cost 10부터 15까지 bcrypt.hash 한 번이 LIMIT_MS 250을 넘기 전의 가장 큰 cost를 chosen으로 둔다.
+  이유: cost가 너무 낮으면 맞히기 쉽고, 너무 높으면 가입과 로그인이 그 시간만큼 늦어진다.
+  실행: 실행하면 cost 10부터의 밀리초와 «이 컴퓨터에서 고를 cost»가 터미널에 나온다.
+  활용: cost.js는 8, 10, 12, 14의 시간만 찍고, signup-server.js는 cost 12로 고정한다.
+*/
+
 // ~/instagram-api/lab/p3-39/practice2.js
 import bcrypt from 'bcrypt';
 

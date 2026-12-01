@@ -1,3 +1,11 @@
+/*
+  복습: 실습용 톡의 인가 코드와 사용자 정보
+  핵심: POST /oauth/token이 인가 코드를 한 번 쓰고, GET /v2/me는 Bearer 토큰의 동의에 따라 profile을 넣거나 뺀다.
+  이유: 코드를 두 번 쓰면 가로챈 code로 토큰을 다시 받고, 닉네임 동의를 무시하면 거절한 닉네임이 나간다.
+  실행: 4003번의 /oauth/authorize는 sora와 haru 동의 화면이고, 거부하면 redirect에 error=access_denied다.
+  활용: homework1.js의 talkStrategy가 이 서버의 /oauth/token과 /v2/me를 부른다.
+*/
+
 // ~/instagram-api/lab/p3-46/talk-server.js
 // 실습용 제공자 «톡» — 강의 자료로 나눠 주는 완성 파일이에요.
 import express from 'express';

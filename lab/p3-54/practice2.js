@@ -1,3 +1,11 @@
+/*
+  복습: 내가 쓴 리뷰만 지운다.
+  핵심: removeReview는 authorId가 아니면 403이고, hidden이면 changeReviewCount에 0을 넣는다.
+  이유: 번호만으로 찾으면 다른 상품의 리뷰가 지워진다.
+  실행: DELETE /api/products/:id/reviews/:reviewId는 review와 reviewCount를 4001에서 준다.
+  활용: homework2.js는 지우는 대신 판매자가 hidden을 바꾼다.
+*/
+
 // ~/instagram-api/lab/p3-54/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

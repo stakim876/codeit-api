@@ -1,3 +1,11 @@
+/*
+  복습: 올린 사진의 주인 기록과 안 쓴 파일 정리
+  핵심: 사진마다 누가 올렸는지 적고, 한 시간 동안 게시물에도 프로필에도 안 쓰인 파일은 기록과 함께 지운다.
+  이유: 주인 기록이 없으면 다른 사람이 올린 주소를 글에 쓸 수 있다. 기록에 실패했는데 파일이 남으면 그 파일을 나중에 찾지 못한다.
+  실행: recordUploads가 행을 넣고, 실패하면 방금 파일을 지운 뒤 에러를 다시 던진다. removeUnusedUploads는 지금도 안 쓰인 행만 지운다.
+  활용: uploadController가 기록을 남기고, app.js가 서버가 뜰 때와 10분마다 안 쓴 사진을 치운다.
+*/
+
 // ~/instagram-api/services/uploadService.js
 import { rm } from 'node:fs/promises';
 import path from 'node:path';

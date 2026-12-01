@@ -1,3 +1,11 @@
+/*
+  복습: 글의 ETag로 304 보내기
+  핵심: ETag를 id와 updatedAt으로 만들고, req.fresh면 render 전에 304로 끝낸다.
+  이유: render가 0.3초를 기다리므로, 고친 시각이 같으면 본문을 다시 만들 필요가 없다.
+  실행: 4002번에서 같은 ETag로 GET /api/articles/1을 다시 보내면 304이고, PATCH 뒤에는 본문이 다시 온다.
+  활용: notices.js는 목록 번호를 ETag "v"와 version으로 같은 방식으로 비교한다.
+*/
+
 // ~/instagram-api/lab/p3-35/practice2.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

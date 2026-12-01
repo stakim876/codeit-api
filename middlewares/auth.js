@@ -1,3 +1,11 @@
+/*
+  복습: 토큰으로 로그인과 관리자 확인
+  핵심: requireLogin은 서명과 기한만 보고 userId, role, sessionId를 담는다. 기한만 지난 토큰은 TOKEN_EXPIRED다. requireAdmin은 토큰 역할 뒤에 데이터베이스 역할을 다시 본다.
+  이유: 역할을 내려도 토큰은 만료까지 ADMIN이라, 관리자 권한은 지금 역할을 한 번 더 봐야 한다.
+  실행: 토큰은 Authorization Bearer를 먼저 보고, 없으면 accessToken 쿠키다. 없거나 서명이 틀리면 LOGIN_REQUIRED다.
+  활용: app.js가 API 라우터 앞에 requireLogin을 붙이고, 관리자 라우터는 requireAdmin을 더 붙인다.
+*/
+
 // ~/instagram-api/middlewares/auth.js
 import * as tokenService from '../services/tokenService.js';
 import * as userService from '../services/userService.js';

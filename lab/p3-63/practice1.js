@@ -1,3 +1,11 @@
+/*
+  복습: 내가 들어 있는 문의방만 목록으로 준다.
+  핵심: GET /api/inquiries는 buyerId나 sellerIdOf가 내 userId인 방만 newestFirst로 준다.
+  이유: 상품의 sellerId로 판매자를 찾으므로 내가 아닌 3번 방은 빠진다.
+  실행: 각 항목은 id, productName, otherUser, lastMessage이고 메시지가 없으면 lastMessage는 null이다.
+  활용: practice2.js가 같은 방의 메시지를 문의방 번호 주소로 연다.
+*/
+
 // ~/instagram-api/lab/p3-63/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

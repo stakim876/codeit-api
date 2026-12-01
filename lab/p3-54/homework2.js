@@ -1,3 +1,11 @@
+/*
+  복습: 판매자가 리뷰를 숨기거나 다시 보인다.
+  핵심: setReviewHidden은 sellerId가 아니면 403이고, hidden이 바뀔 때만 reviewCount를 1 움직인다.
+  이유: 같은 PATCH를 여러 번 보내도 숫자가 한 번만 바뀌어야 한다.
+  실행: PATCH /api/products/:id/reviews/:reviewId는 review와 reviewCount를 4001에서 준다.
+  활용: practice2.js의 숨긴 리뷰 삭제가 이 hidden 값을 본다.
+*/
+
 // ~/instagram-api/lab/p3-54/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

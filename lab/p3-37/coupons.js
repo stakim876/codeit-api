@@ -1,3 +1,11 @@
+/*
+  복습: 쿠폰을 못 쓰는 이유를 코드로 나누기
+  핵심: useCoupon이 없으면 404 COUPON_NOT_FOUND, 이미 썼거나 기간이 지나면 409를 던진다.
+  이유: 409 하나만으로는 이미 쓴 쿠폰인지 만료된 쿠폰인지 요청한 쪽이 모른다.
+  실행: 4002번의 POST /api/coupons/1/use는 { data }이고, 2번은 COUPON_EXPIRED, 3번은 COUPON_ALREADY_USED다.
+  활용: notices.js의 HttpError도 status와 MESSAGES의 code를 같이 실어 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-37/coupons.js
 import express from 'express';
 

@@ -1,3 +1,11 @@
+/*
+  복습: 구독자 페이지가 읽는 사람과 구독 시각이다.
+  핵심: subscriptions는 id, subscriberId, authorId, createdAt이고 yuna를 구독한 줄이 많다.
+  이유: id와 createdAt의 차례가 달라서 커서에 둘 다 필요하다.
+  실행: practice1.js는 authorId로, homework1.js는 subscriberId로 이 줄을 읽는다.
+  활용: 4번과 6번은 같은 시각이라 번호가 큰 6번이 최근 순에서 앞이다.
+*/
+
 // ~/instagram-api/lab/p3-61/subscriber-data.js
 // 구독자 목록 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 

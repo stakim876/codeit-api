@@ -1,3 +1,11 @@
+/*
+  복습: 목록 번호와 서버 캐시를 같이 비우기
+  핵심: changed가 version을 올리고 cachedList를 null로 만들며, ETag가 "v"와 version이면 304다.
+  이유: buildList가 0.3초라서 번호가 같으면 만들지 않고, 번호가 바뀌면 담아 둔 목록을 버린다.
+  실행: 4013번의 GET /api/notices는 목록이고, PATCH나 DELETE 뒤의 같은 ETag는 더 이상 304가 아니다.
+  활용: homework1의 프로필 ETag는 username과 version으로 같은 확인을 한 사람에게 한다.
+*/
+
 // ~/instagram-api/lab/p3-35/notices.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

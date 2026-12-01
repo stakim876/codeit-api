@@ -1,3 +1,11 @@
+/*
+  복습: 카카오 로그인 설정
+  핵심: id는 이 앱의 회원번호다. 이메일은 유효하고 확인된 것일 때만 emailVerified다. 계정 전환 prompt는 login이다.
+  이유: 카카오는 같은 값을 다른 이름과 위치에 줘서, 구글 응답을 그대로 쓰면 id와 이메일이 비어 있다.
+  실행: toProfile이 kakao_account에서 email, 확인 여부, nickname을 꺼낸다.
+  활용: app.js가 passport.use('kakao', kakaoStrategy)로 등록한다.
+*/
+
 // ~/instagram-api/strategies/kakao.js
 import { createSocialStrategy } from './createSocialStrategy.js';
 

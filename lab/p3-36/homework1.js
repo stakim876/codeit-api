@@ -1,3 +1,11 @@
+/*
+  복습: 관리자 라우트가 수업 서비스를 부르기
+  핵심: createUser가 userService.createUser에 username, name, phone을 넘기고 201로 답한다.
+  이유: 가입 규칙을 관리자 라우트에 다시 적으면 수업 서비스와 검사가 두 벌이 된다.
+  실행: 4011번의 POST /admin/users는 201과 사용자이고, GET /admin/phones는 { phone, taken }이다.
+  활용: add-user.js가 같은 createUser를 요청 본문 없이 터미널에서 부른다.
+*/
+
 // ~/instagram-api/lab/p3-36/homework1.js
 import express from 'express';
 import * as userService from '../../services/userService.js';

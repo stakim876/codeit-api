@@ -1,3 +1,11 @@
+/*
+  복습: 검사 스키마에서 OpenAPI 문서 만들기
+  핵심: queryParameters(noticeListQuerySchema)와 toSchema(noticeCreateSchema)가 /openapi.json의 파라미터와 requestBody가 된다.
+  이유: 400을 내는 규칙과 문서의 규칙을 두 번 적으면 문서만 옛 규칙으로 남는다.
+  실행: 4003번의 /openapi.json은 공지 API 문서이고 /docs는 그 문서를 Swagger UI로 연다.
+  활용: homework1이 noticeSchema 하나로 응답 검사와 200 스키마를 같이 만든다.
+*/
+
 // ~/instagram-api/lab/p3-34/practice3.js
 import express from 'express';
 import { z } from 'zod';

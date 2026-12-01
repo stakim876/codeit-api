@@ -1,3 +1,11 @@
+/*
+  복습: 짧은 토큰이 끝나면 재발급하고 소켓을 다시 연다.
+  핵심: io.use의 check가 exp가 지났으면 TOKEN_EXPIRED이고, refresh가 sessions에 없으면 reissue가 401 LOGIN_REQUIRED다.
+  이유: token 기한을 TOKEN_SECONDS 20으로 줄여 화면이 만료를 바로 보게 한다.
+  실행: POST /api/login은 token과 path가 /api/reissue인 refresh 쿠키를 4079에서 굽는다.
+  활용: public/practice2.js가 connect_error의 TOKEN_EXPIRED에서 /api/reissue를 부른다.
+*/
+
 // ~/instagram-api/lab/p3-70/notice-server.js
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';

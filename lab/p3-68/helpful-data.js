@@ -1,3 +1,11 @@
+/*
+  복습: 도움이 돼요와 그 알림 줄이다.
+  핵심: helpfuls는 reviewId와 userId이고 notifications의 helpfulId가 그 줄 번호다.
+  이유: 취소를 하면 그 helpfulId 알림을 함께 빼려고 번호를 적어 둔다.
+  실행: practice1.js가 이 네 배열을 읽고 4068에서 줄을 넣고 뺀다.
+  활용: jaehoon과 nayeon은 sujin의 3번 리뷰에 이미 눌렀다.
+*/
+
 // ~/instagram-api/lab/p3-68/helpful-data.js
 // «도움이 돼요» 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 

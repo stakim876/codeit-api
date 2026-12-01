@@ -1,3 +1,11 @@
+/*
+  복습: 서비스가 없을 때 에러를 던지기
+  핵심: removeTag가 없으면 NotFoundError를 던지고, 에러 미들웨어가 err.status로 JSON을 보낸다.
+  이유: 서비스가 res를 직접 쓰면 터미널에서 같은 함수를 부를 때 응답 객체가 없다.
+  실행: 4003번이 뜨면 test는 이미 지워져 있고, DELETE /api/tags/없는이름은 404다.
+  활용: homework2가 authService.whoAmI의 error.status를 터미널에서 같은 방식으로 본다.
+*/
+
 // ~/instagram-api/lab/p3-36/practice3.js
 import express from 'express';
 import { HttpError, NotFoundError } from '../../errors.js';

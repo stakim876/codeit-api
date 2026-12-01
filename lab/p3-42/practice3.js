@@ -1,3 +1,11 @@
+/*
+  복습: 로그아웃한 토큰의 jti를 막기
+  핵심: POST /login이 jwtid로 randomUUID를 넣고, requireToken은 revoked에 그 jti가 있으면 401로 막는다.
+  이유: JWT는 서버가 지울 행이 없어, 기한이 남았는데 로그아웃한 토큰을 구분할 번호가 필요하다.
+  실행: 4003번에서 로그아웃한 token으로 GET /me를 하면 401 «로그아웃한 토큰이에요»다.
+  활용: homework2.js는 jti 목록 대신 회원의 tokenVersion을 올려 그 전에 준 토큰을 모두 끊는다.
+*/
+
 // ~/instagram-api/lab/p3-42/practice3.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

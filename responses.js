@@ -1,3 +1,11 @@
+/*
+  복습: 성공과 실패를 버전별 봉투로 보내기
+  핵심: apiVersion이 2면 성공은 { data }, 실패는 { error }다. 옛 주소는 값만, 실패는 { message, details }다.
+  이유: 이미 나간 화면은 옛 모양을 읽고, 새 화면은 성공과 실패를 같은 봉투로 읽는다.
+  실행: sendData와 sendError가 res.locals.apiVersion을 본다. 실패의 path는 쿼리 문자열을 뺀다.
+  활용: 컨트롤러는 sendData만 부르고, app.js의 에러 미들웨어는 sendError를 부른다.
+*/
+
 // ~/instagram-api/responses.js
 
 // 응답 본문의 바깥 형식은 이 파일에서만 정한다.

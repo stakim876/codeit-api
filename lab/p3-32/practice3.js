@@ -1,3 +1,11 @@
+/*
+  복습: 공지 한 건의 조회와 생성과 삭제
+  핵심: 없는 id는 404, 빈 제목은 400, 같은 제목은 409, 만들면 201과 Location, 지우면 204다.
+  이유: 상태 코드가 같으면 요청한 쪽이 없는 글인지, 형식이 틀린지, 이미 있는 글인지 구분하지 못한다.
+  실행: 4003번의 GET /api/notices/1은 공지 JSON이고, 성공한 DELETE는 본문 없는 204다.
+  활용: 이후 공지 서버도 없는 글은 404, 만든 글은 201로 같은 상태 코드를 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-32/practice3.js
 import express from 'express';
 import { logger } from '../../middlewares/logger.js';

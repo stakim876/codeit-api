@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰에 달린 답변을 오래된 순으로 나눈다.
+  핵심: getReplies는 parentId가 null이 아니면 400이고, parentId가 그 리뷰인 글만 모은다.
+  이유: 없는 리뷰의 404와 답변이 없는 빈 목록을 구별한다.
+  실행: GET 답변 주소는 기본 limit 3으로 items, hasNext, nextCursor를 4001에서 준다.
+  활용: practice2.js가 parentId를 본문에 넣어 답변을 만든다.
+*/
+
 // ~/instagram-api/lab/p3-55/practice1.js
 import express from 'express';
 import { z } from 'zod';

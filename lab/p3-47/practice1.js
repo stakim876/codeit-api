@@ -1,3 +1,11 @@
+/*
+  복습: 제공자마다 state 쿠키 이름 나누기
+  핵심: createStateStore(provider)가 lab_state_와 lab_verifier_ 뒤에 제공자 이름을 붙여 쿠키를 심고 지운다.
+  이유: 두 제공자에 함께 다녀오면 같은 lab_state 이름이 서로의 verifier를 덮어쓴다.
+  실행: 4002번의 /login과 /talk은 서로 다른 state 쿠키를 쓰고, 성공하면 /me로 간다.
+  활용: practice2.js의 createLabStrategy가 이 createStateStore(provider)를 전략 옵션 store에 넣는다.
+*/
+
 // ~/instagram-api/lab/p3-47/practice1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

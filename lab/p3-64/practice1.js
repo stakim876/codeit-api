@@ -1,3 +1,11 @@
+/*
+  복습: 쿠키 토큰으로 소켓에 사람을 정하고 문의를 보낸다.
+  핵심: io.use가 verifyAccessToken으로 socket.data.userId를 정하고, inquiry:send는 user 번호 방에 emit한다.
+  이유: 토큰이 없으면 next에 로그인이 필요해요를 넘겨 연결을 거절한다.
+  실행: 4001에서 보낸 메시지는 그 방의 buyerId와 sellerIdOf 연결만 inquiry:message로 받는다.
+  활용: practice2.js가 같은 이벤트에 ack로 성공과 실패를 돌려준다.
+*/
+
 // ~/instagram-api/lab/p3-64/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

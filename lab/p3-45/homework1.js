@@ -1,3 +1,11 @@
+/*
+  복습: 인가 서버 회원을 우리 세션으로 바꾸기
+  핵심: /callback이 findOrCreateMember의 회원 id를 sessions와 labSession 쿠키에 넣고 /me로 보낸다.
+  이유: 브라우저가 문서로 연 콜백이라 JSON 대신 리다이렉트하고, 이미 있는 이메일은 EMAIL_TAKEN으로 첫 화면에 알린다.
+  실행: 4002번의 성공한 로그인은 /me JSON이고, dahye@example.com과 같은 이메일이면 /?error=EMAIL_TAKEN이다.
+  활용: practice2.js의 findOrCreate가 이 회원을 제공자와 id로만 찾는 규칙이다.
+*/
+
 // ~/instagram-api/lab/p3-45/homework1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

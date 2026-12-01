@@ -1,3 +1,11 @@
+/*
+  복습: 주소마다 공지 목록을 담아 두기
+  핵심: cache의 키는 req.originalUrl이고, PATCH가 성공하면 cache.clear를 부른다.
+  이유: /api/notices와 /api/notices?pinned=true는 다른 목록이고, 제목이 바뀌면 그 목록이 모두 틀린다.
+  실행: 4003번에서 같은 주소의 두 번째 GET은 목록을 다시 만들지 않고, PATCH 뒤에는 다시 만든다.
+  활용: notices.js는 주소별 Map 대신 목록 하나와 version을 changed로 함께 비운다.
+*/
+
 // ~/instagram-api/lab/p3-35/practice3.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

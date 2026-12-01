@@ -1,3 +1,11 @@
+/*
+  복습: 상품 리뷰를 오래된 순으로 보낸다.
+  핵심: GET /api/products/:id/reviews는 hidden을 빼고 byOldest로 정렬한 배열을 4001에서 준다.
+  이유: 상품이 없는 404와 리뷰가 없는 빈 배열은 다른 상황이다.
+  실행: 없는 상품은 { message: 그런 상품은 없어요 }이고, 있는 상품은 toItem 배열이다.
+  활용: practice2.js가 같은 주소에 커서와 order를 얹는다.
+*/
+
 // ~/instagram-api/lab/p3-53/practice1.js
 import express from 'express';
 import { users, products, reviews } from './shop-data.js';

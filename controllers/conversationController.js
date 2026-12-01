@@ -1,3 +1,11 @@
+/*
+  복습: 대화방 열기, 목록, 메시지, 읽음
+  핵심: 새로 만든 방은 201과 Location이고, 이미 있던 방은 200이다. 읽음으로 바뀐 것이 있으면 dm:read를 연결로 보낸다.
+  이유: 같은 두 사람의 방을 다시 열 때마다 201로 답하면 화면이 방이 새로 생긴 줄 안다.
+  실행: create, list, unread, get, messages, read가 서비스를 부른다. remove는 204다.
+  활용: routes/conversations.js와 대화 시험 화면이 이 주소를 쓴다.
+*/
+
 // ~/instagram-api/controllers/conversationController.js
 import * as conversationService from '../services/conversationService.js';
 import { sendData } from '../responses.js';

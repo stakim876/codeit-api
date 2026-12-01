@@ -1,3 +1,11 @@
+/*
+  복습: 그 사람이 구독한 글쓴이 목록을 나눈다.
+  핵심: GET /api/users/:username/subscriptions는 subscriberId가 그 사람인 줄에서 author를 꺼낸다.
+  이유: 구독자 목록과 방향만 반대라 newestFirst와 isAfter를 그대로 쓴다.
+  실행: 각 항목은 id, username, isSubscribed이고 기본 limit는 5다.
+  활용: practice1.js가 같은 subscriptions를 authorId로 걸러 구독자를 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-61/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

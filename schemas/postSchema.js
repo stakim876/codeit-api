@@ -1,8 +1,8 @@
 /*
   복습: 게시물 본문과 목록 쿼리 규칙
-  핵심: 생성과 수정은 본문 스키마, 목록은 limit 1~50과 커서 문자열이다. 커서를 푼 값은 시각과 번호여야 한다.
-  이유: 주소의 값은 전부 문자열로 들어오고, 상한이 없으면 한 번에 표를 다 달라고 할 수 있다.
-  실행: postListQuerySchema는 쿼리를 검사하고, cursorSchema는 푼 JSON을 검사한다.
+  핵심: 생성은 사진 주소가 최소 한 장이고, 수정은 보낸 필드만 받는다. 목록은 limit 1~50과 커서 문자열이다. 글쓴이는 받지 않는다.
+  이유: 글쓴이는 로그인으로 정한다. 주소의 limit은 문자열이라 숫자로 바꾼 뒤 상한을 봐야 한다.
+  실행: postCreateSchema, postUpdateSchema, postListQuerySchema를 validateBody와 validateQuery가 쓴다. 커서를 푸는 검사는 utils/cursor.js가 한다.
   활용: 잘못된 커서는 400이고, limit=100000도 400이다.
 */
 

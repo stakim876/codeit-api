@@ -1,3 +1,11 @@
+/*
+  복습: 공지 목록을 버전 있는 주소로 나누기
+  핵심: v1.get('/notices')는 배열을, v2는 { pinned, items }를 주고 버전 없는 /api는 v1이다.
+  이유: 응답이 배열에서 객체로 바뀌면 옛 화면이 깨져서, 옛 주소는 그대로 두고 새 모양은 /api/v2에 둔다.
+  실행: 4010번의 GET /api/v2/notices는 pinned와 items로 나뉜 공지고, GET /api/notices는 배열이다.
+  활용: homework2가 이 두 응답을 OpenAPI paths에 deprecated와 함께 적는다.
+*/
+
 // ~/instagram-api/lab/p3-34/notices.js
 import express from 'express';
 

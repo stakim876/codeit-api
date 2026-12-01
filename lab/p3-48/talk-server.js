@@ -1,3 +1,11 @@
+/*
+  복습: 톡 계정 페이지에서 앱 연결을 끊기
+  핵심: POST /account/apps/:clientId/unlink이 그 계정의 토큰을 지우고 notifyUnlink가 unlinkWebhook에 TalkAK adminKey를 실어 보낸다.
+  이유: 사용자가 우리 사이트가 아니라 톡에서 끊으면 우리 서버의 socialAccounts는 알림을 받아야 지워진다.
+  실행: 4003번의 GET /account/apps에서 연결 끊기를 누르면 앱에 알렸는지 문장이 나오고, 알림은 3초 안에 200이어야 한다.
+  활용: homework2.js의 /talk/unlink-webhook이 이 알림의 app_id와 user_id를 받는다.
+*/
+
 // ~/instagram-api/lab/p3-48/talk-server.js
 // 실습용 제공자 «톡» — 강의 자료로 나눠 주는 완성 파일이에요.
 import express from 'express';

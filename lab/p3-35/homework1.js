@@ -1,3 +1,11 @@
+/*
+  복습: 공개 프로필을 no-cache와 ETag로 확인하기
+  핵심: /api에 Cache-Control public, no-cache를 두고 ETag는 username과 version이다.
+  이유: 프로필은 누가 보든 같아서 공유 캐시에 둘 수 있지만, follow가 followerCount와 version을 올린다.
+  실행: 4011번의 GET /api/profiles/jaehoon은 프로필이고, POST .../follow 뒤에는 같은 ETag가 304가 아니다.
+  활용: homework2는 해시태그 집계를 10초 max-age로 바로 지우지 않고 둔다.
+*/
+
 // ~/instagram-api/lab/p3-35/homework1.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

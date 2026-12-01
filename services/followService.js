@@ -1,3 +1,11 @@
+/*
+  복습: 팔로우, 취소, 팔로워와 팔로잉 목록
+  핵심: 팔로우와 취소는 몇 번을 보내도 같은 상태다. 자기 자신은 팔로우하지 못한다. 목록은 팔로우한 시각이 늦은 순이다.
+  이유: 이미 팔로우 중이면 행이 안 들어가고 팔로워 수도 오르지 않아야 숫자가 맞다.
+  실행: follow는 { following: true, followerCount }다. getFollowList는 줄마다 보는 사람이 그 사람을 팔로우하는지를 싣는다.
+  활용: profileController의 PUT과 DELETE followers/me, 그리고 팔로워 목록이 이 함수를 부른다.
+*/
+
 // ~/instagram-api/services/followService.js
 import { prisma } from '../db.js';
 import { BadRequestError, NotFoundError } from '../errors.js';

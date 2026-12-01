@@ -1,3 +1,11 @@
+/*
+  복습: 구글, 카카오, 네이버가 같이 쓰는 로그인 전략
+  핵심: 제공자마다 다른 주소와 프로필 변환만 받고, state 저장소와 PKCE, 콜백 주소 모양은 같다.
+  이유: 세 제공자의 전략을 따로 쓰면 state와 PKCE를 하나 빠뜨리기 쉽다.
+  실행: userProfile이 Bearer로 사용자 정보를 묻고 toProfile로 id, email, emailVerified, name을 맞춘다. 연결하러 떠날 때만 prompt를 싣는다.
+  활용: google.js, kakao.js, naver.js가 이 함수로 전략을 만든다.
+*/
+
 // ~/instagram-api/strategies/createSocialStrategy.js
 import OAuth2Strategy from 'passport-oauth2';
 import { createStateStore } from './stateStore.js';

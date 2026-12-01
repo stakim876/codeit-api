@@ -1,3 +1,11 @@
+/*
+  복습: 가입할 때마다 솔트를 새로 붙이기
+  핵심: hashPassword가 randomBytes(16) 솔트를 비밀번호 앞에 붙여 sha256하고 salt와 hash를 함께 돌려준다.
+  이유: 솔트가 없으면 같은 비밀번호의 해시가 같아, 표를 한 번 만들면 여러 사람에게 다시 쓴다.
+  실행: hashPassword('qwer1234')를 두 번 찍으면 salt와 hash가 둘 다 다르다.
+  활용: practice1의 checkPassword가 저장해 둔 salt를 붙여 다시 계산한다.
+*/
+
 // ~/instagram-api/lab/p3-39/salt.js
 import { createHash, randomBytes } from 'node:crypto';
 

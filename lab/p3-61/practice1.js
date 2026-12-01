@@ -1,3 +1,11 @@
+/*
+  복습: 구독자 목록을 최근 구독부터 나눈다.
+  핵심: GET /api/users/:username/subscribers는 newestFirst 뒤 isAfter로 자르고 isSubscribed를 붙인다.
+  이유: 줄 번호는 넣은 차례라 시각이 같으면 id가 큰 구독이 먼저다.
+  실행: 기본 limit 5로 items, hasNext, nextCursor를 4001에서 준다.
+  활용: homework1.js는 subscriberId 대신 그 사람이 구독한 authorId를 같은 커서로 자른다.
+*/
+
 // ~/instagram-api/lab/p3-61/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

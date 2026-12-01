@@ -1,3 +1,11 @@
+/*
+  복습: 가입 때 해시만 저장하고 목록에는 이메일만
+  핵심: POST /members가 bcrypt.hash(password, 12)를 passwordHash로 저장하고, 응답과 GET에는 email만 둔다.
+  이유: 해시를 응답에 실으면 저장하지 않은 것과 같이 밖으로 나간다.
+  실행: 4011번의 POST /members는 201 { email }이고, 8자 미만은 400, 같은 이메일은 409다.
+  활용: p3-40의 homework1.js가 이 저장 위에 로그인과 DUMMY_HASH 비교를 얹는다.
+*/
+
 // ~/instagram-api/lab/p3-39/homework1.js
 import express from 'express';
 import bcrypt from 'bcrypt';

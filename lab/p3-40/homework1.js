@@ -1,3 +1,11 @@
+/*
+  복습: 없는 이메일도 해시 비교하기
+  핵심: POST /login이 bcrypt.compare(password, member?.passwordHash ?? DUMMY_HASH)를 항상 기다린다.
+  이유: 없는 이메일만 비교를 건너뛰면 401이 빨리 돌아와 가입 여부가 시간으로 드러난다.
+  실행: 4011번의 틀린 로그인은 이유와 상관없이 401 «이메일이나 비밀번호가 맞지 않아요»다.
+  활용: homework1-timing.js가 없는 이메일과 틀린 비밀번호의 평균 시간을 이 서버에서 잰다.
+*/
+
 // ~/instagram-api/lab/p3-40/homework1.js
 import express from 'express';
 import bcrypt from 'bcrypt';

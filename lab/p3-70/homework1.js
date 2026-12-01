@@ -1,3 +1,11 @@
+/*
+  복습: 이메일이나 휴대폰으로 가입하고 같은 칸으로 로그인한다.
+  핵심: POST /api/signup은 사용자 이름이 있으면 409이고, PHONE.test(username)이면 400이다.
+  이유: 휴대폰 모양 이름은 로그인 칸이 phone으로 찾아서 그 이름으로는 들어올 수 없다.
+  실행: 가입은 201과 username이고, 틀린 비밀번호 로그인은 401을 4080에서 준다.
+  활용: practice1.js의 findMember가 이 가입이 저장한 email, phone, username을 찾는다.
+*/
+
 // ~/instagram-api/lab/p3-70/homework1.js
 import express from 'express';
 

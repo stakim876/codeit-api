@@ -1,3 +1,11 @@
+/*
+  복습: 관리자 목록을 page와 size로 나누기
+  핵심: skip은 (page - 1) * size이고, totalPages는 Math.ceil(totalCount / size)다.
+  이유: 관리자 화면은 다음 커서 대신 전체 몇 페이지인지가 필요해서 count를 같이 센다.
+  실행: 4011번의 GET /api/admin/posts는 items, page, size, totalCount, totalPages다.
+  활용: practice3의 댓글 목록은 개수 대신 nextCursor로 다음 장을 가리킨다.
+*/
+
 // ~/instagram-api/lab/p3-33/homework1.js
 import express from 'express';
 import { z } from 'zod';

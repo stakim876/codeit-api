@@ -1,3 +1,11 @@
+/*
+  복습: 판매자만 리뷰에 답변을 단다.
+  핵심: createReview는 parent.parentId가 null이 아니면 400이고, sellerId가 아니면 403이다.
+  이유: 답변은 리뷰 수에 넣지 않아서 parentId가 있으면 changeReviewCount에 0을 넣는다.
+  실행: POST /api/products/:id/reviews는 parentId가 있으면 답변으로 201을 4001에서 준다.
+  활용: homework2.js가 parentId가 null인 글만 목록에 싣고 replyCount를 센다.
+*/
+
 // ~/instagram-api/lab/p3-55/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

@@ -1,3 +1,11 @@
+/*
+  복습: 인기 해시태그를 10초 동안 재사용하기
+  핵심: saved.countedAt이 10초 안이면 countHashtags를 다시 부르지 않고 Cache-Control은 public, max-age=10이다.
+  이유: 상위 3개 해시태그는 누구에게나 같고, 새 글이 10초 안에 반영되면 충분하다.
+  실행: 4012번의 GET /api/hashtags/popular는 name과 count 배열이고, POST /api/posts 직후에도 10초 동안 옛 결과다.
+  활용: notices.js의 changed는 늦어도 되는 집계가 아니라 공지가 바뀌면 바로 목록을 비운다.
+*/
+
 // ~/instagram-api/lab/p3-35/homework2.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

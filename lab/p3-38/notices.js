@@ -1,3 +1,11 @@
+/*
+  복습: 옛 주소에 끝나는 날을 본문보다 먼저 붙이기
+  핵심: /api 미들웨어가 apiVersion이 2가 아니면 Deprecation과 Sunset을 express.json보다 먼저 붙인다.
+  이유: 본문을 읽지 못한 실패에도 옛 주소가 언제 끝나는지 헤더에 남아야 한다.
+  실행: 4003번의 GET /api/notices는 배열과 Sunset이고, GET /api/v2/notices는 { data }이며 그 헤더가 없다.
+  활용: homework1이 이 날짜를 OpenAPI에서 deprecated인 /api/notices 설명에 적는다.
+*/
+
 // ~/instagram-api/lab/p3-38/notices.js
 import express from 'express';
 

@@ -1,3 +1,11 @@
+/*
+  복습: 제공자 응답을 같은 프로필 모양으로
+  핵심: toProfile이 READERS에 Object.hasOwn인 google, kakao, naver만 읽고 id를 문자열로 맞춘다.
+  이유: 카카오 id는 숫자고 네이버 값은 response 안에 있어, 한 식으로 읽으면 없는 제공자 이름까지 함수로 잡힌다.
+  실행: google, kakao, naver는 JSON 한 줄이고, github와 constructor는 «모르는 제공자예요»다.
+  활용: practice1.js의 pickUsername이 여기서 맞춘 name과 id로 사용자 이름을 고른다.
+*/
+
 // ~/instagram-api/lab/p3-46/practice2.js
 
 // 제공자 셋이 사용자 정보로 준 응답과, 우리가 붙이지 않은 제공자의 이름 둘.

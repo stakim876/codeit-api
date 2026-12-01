@@ -1,3 +1,11 @@
+/*
+  복습: bcrypt를 동기와 비동기로 돌리기
+  핵심: /signup-sync는 bcrypt.hashSync이고, /signup은 await bcrypt.hash이며 cost는 12다.
+  이유: hashSync는 해시가 끝날 때까지 그 줄에서 멈춰 그사이 다른 요청이 기다린다.
+  실행: 4003번의 POST /signup과 /signup-sync는 201 { ok: true }이고, GET /ping은 { ok: true }다.
+  활용: load.js가 가입을 보낸 뒤 0.05초 만에 /ping이 얼마나 기다리는지 잰다.
+*/
+
 // ~/instagram-api/lab/p3-39/signup-server.js
 import express from 'express';
 import bcrypt from 'bcrypt';

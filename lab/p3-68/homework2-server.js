@@ -1,3 +1,11 @@
+/*
+  복습: 모두 읽기가 둘째 페이지의 안 읽은 알림까지 바꾼다.
+  핵심: PATCH /api/notifications/read는 받자마자 isRead를 바꾸고 readCount는 1초 뒤에 4071에서 준다.
+  이유: 2번 nayeon은 둘째 페이지에도 안 읽혀 있어서 받아 둔 페이지만 고치면 남는다.
+  실행: GET은 LIMIT 5라 첫 페이지 다음에 id가 더 작은 알림이 nextCursor로 이어진다.
+  활용: notice-server.js는 2번이 이미 읽은 데이터라 모두 읽기 라우트가 없다.
+*/
+
 // ~/instagram-api/lab/p3-68/homework2-server.js
 import express from 'express';
 import cors from 'cors';

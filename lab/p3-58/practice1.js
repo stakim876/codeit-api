@@ -1,3 +1,11 @@
+/*
+  복습: 사용자 이름으로 글쓴이와 그 리뷰 수를 준다.
+  핵심: findUser는 username이 없으면 404를 보내고, reviewCount는 isReviewBy로 요청마다 센다.
+  이유: 답변과 숨긴 리뷰는 그 사람이 쓴 리뷰 수에 넣지 않는다.
+  실행: GET /api/users/:username은 id, username, reviewCount를 4001에서 준다.
+  활용: homework1.js가 /api/users/search를 이 주소보다 위에 둔다.
+*/
+
 // ~/instagram-api/lab/p3-58/practice1.js
 import express from 'express';
 import { z } from 'zod';

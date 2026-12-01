@@ -1,3 +1,11 @@
+/*
+  복습: 톡 로그인과 계정 연결을 같은 콜백에서 나누기
+  핵심: /talk/link가 lab_link_talk에 labSession을 심고, /talk/callback은 그 쿠키가 있으면 linkTalk, 없으면 startSession이다.
+  이유: 콜백 주소가 하나라 쿼리만으로는 로그인인지 연결인지 없고, 떠날 때의 세션과 돌아올 때의 세션이 같아야 잇는다.
+  실행: 4002번에서 로그인한 뒤 /talk/link를 마치면 GET /members의 providers에 talk이 더해진다.
+  활용: practice2.js가 이어서 붙인 계정을 DELETE /me/social-accounts/:provider로 끊는다.
+*/
+
 // ~/instagram-api/lab/p3-48/practice1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

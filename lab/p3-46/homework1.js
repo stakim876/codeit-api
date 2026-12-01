@@ -1,3 +1,11 @@
+/*
+  복습: 톡 전략을 인가 서버 옆에 두기
+  핵심: talkStrategy.userProfile이 TALK_SERVER /v2/me를 읽고 id를 String(info.id), name을 account.profile.nickname으로 둔다.
+  이유: 톡은 회원번호가 숫자이고 이메일이 없어, 인가 서버의 sub와 email을 그대로 쓰면 providerUserId가 갈라진다.
+  실행: 4002번의 /talk 성공은 labSession이고, GET /members의 소라는 providers에 talk이 있다.
+  활용: talk-server.js의 GET /v2/me가 이 전략이 읽는 id와 account.profile을 준다.
+*/
+
 // ~/instagram-api/lab/p3-46/homework1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

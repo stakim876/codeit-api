@@ -1,3 +1,11 @@
+/*
+  복습: 한 사람이 쓴 리뷰를 상품 이름과 함께 최신순으로 나눈다.
+  핵심: GET /api/users/:id/reviews는 authorId로 거르고 toItem에 productName을 붙인다.
+  이유: 사람이 없는 404와 리뷰를 안 쓴 사람의 빈 목록을 구별한다.
+  실행: 기본 limit 5로 items, hasNext, nextCursor를 4001에서 준다.
+  활용: 수업의 게시물 목록과 같이 최신순 afterCursor를 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-53/homework2.js
 import express from 'express';
 import { z } from 'zod';

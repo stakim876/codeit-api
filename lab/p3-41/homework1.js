@@ -1,3 +1,11 @@
+/*
+  복습: 동아리 로그인 쿠키와 30분 세션
+  핵심: POST /login이 randomUUID 세션을 sessions에 넣고 clubSession 쿠키의 maxAge를 SESSION_LIFETIME 30분으로 둔다.
+  이유: 브라우저의 maxAge와 서버의 expiresAt이 다르면 쿠키는 있는데 서버는 이미 없는 세션이 된다.
+  실행: 4011번의 POST /login은 Set-Cookie clubSession이고, 그 쿠키의 GET /me는 { email }이다. 목록 GET /members는 로그인 전 401이다.
+  활용: p3-42의 homework1.js가 이 세션 Map 대신 clubToken JWT를 같은 30분으로 담는다.
+*/
+
 // ~/instagram-api/lab/p3-41/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

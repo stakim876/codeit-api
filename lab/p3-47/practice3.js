@@ -1,3 +1,11 @@
+/*
+  복습: 제공자마다 확인된 이메일만 꺼내기
+  핵심: readEmail의 카카오는 is_email_valid와 is_email_verified가 둘 다 true일 때만 emailVerified다.
+  이유: 네이버는 확인 여부를 주지 않고, 카카오는 옛 메일이 남아 있으면 확인 플래그만으로는 부족하다.
+  실행: 여덟 샘플이 제공자, 이메일 또는 -, 확인됨 또는 확인 안 됨으로 찍힌다.
+  활용: homework1.js의 toProfile이 톡의 email_checked를 이 확인 여부로 바꾼다.
+*/
+
 // ~/instagram-api/lab/p3-47/practice3.js
 
 // 세 제공자가 사용자 정보로 준 응답 여덟 — 이메일과 확인 여부를 담는 이름과 위치가 제공자마다 다르다.

@@ -1,3 +1,11 @@
+/*
+  복습: 끝나는 날을 헤더와 문서에 같은 상수로 적기
+  핵심: v1.use가 Deprecation과 Sunset을 DEPRECATED_AT과 SUNSET_AT에서 만들고, 문서의 v1은 deprecated: true다.
+  이유: 헤더와 문서가 다른 날짜를 적으면 옛 주소가 언제 끝나는지 요청한 쪽이 알 수 없다.
+  실행: 4012번의 GET /api/v1/notices는 공지 배열과 Sunset 헤더이고 /openapi.json의 그 경로는 deprecated다.
+  활용: p3-38의 notices.js가 같은 Deprecation과 Sunset을 버전 없는 /api에만 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-34/homework2.js
 import express from 'express';
 import { z } from 'zod';

@@ -1,3 +1,11 @@
+/*
+  복습: 해시 중에 /ping이 기다리는 시간
+  핵심: timed가 localhost:4003 요청의 밀리초를 재고, 가입 0.05초 뒤에 /ping을 보낸다.
+  이유: hashSync가 서버를 막으면 아무 일도 없는 /ping도 해시가 끝날 때까지 늦어진다.
+  실행: /signup-sync와 /signup 각각의 시간과 그사이 /ping 시간, 그리고 /signup 다섯 개의 시간이 찍힌다.
+  활용: signup-server.js의 /signup-sync와 /signup이 이 측정이 부르는 두 주소다.
+*/
+
 // ~/instagram-api/lab/p3-39/load.js
 import { setTimeout as sleep } from 'node:timers/promises';
 

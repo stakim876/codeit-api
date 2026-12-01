@@ -1,3 +1,11 @@
+/*
+  복습: 문의방 목록을 마지막 메시지 시각 커서로 나눈다.
+  핵심: encodeCursor는 lastMessageAt과 id를 base64url로 접고, 풀리지 않으면 400으로 커서 값이 올바르지 않아요라고 답한다.
+  이유: 시각이 같으면 id가 큰 방이 앞이라 커서에 번호도 있어야 한다.
+  실행: limit가 1에서 50이 아니면 400이고, 응답은 items, hasNext, nextCursor를 4001에서 준다.
+  활용: practice2.js의 isVisibleTo로 지운 방을 페이지에서 뺀다.
+*/
+
 // ~/instagram-api/lab/p3-65/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

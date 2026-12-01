@@ -1,3 +1,11 @@
+/*
+  복습: 읽음은 바뀐 것이 있을 때만 상대에게 알린다.
+  핵심: inquiry:read는 unread.length가 0보다 클 때만 상대에게 inquiry:read를 emit하고 ack는 readCount다.
+  이유: 이미 읽은 방에 다시 보내면 상대 화면이 쓸데없이 다시 그린다.
+  실행: 방이 없으면 ack는 그런 문의방은 없어요라는 error를 돌려준다.
+  활용: practice2.js의 inquiry:send ack와 같은 reply를 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-64/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

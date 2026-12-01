@@ -1,3 +1,11 @@
+/*
+  복습: 내가 구독한 글쓴이의 리뷰만 모은다.
+  핵심: GET /api/reviews/subscribed는 subscriberId가 내 userId인 authorId의 리뷰만 byNewest로 보낸다.
+  이유: 구독한 사람이 없으면 authorIds가 비어 빈 배열이다.
+  실행: id, username, content, createdAt 배열을 4001에서 준다.
+  활용: practice1.js의 subscriptions 줄이 이 목록의 기준이다.
+*/
+
 // ~/instagram-api/lab/p3-60/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

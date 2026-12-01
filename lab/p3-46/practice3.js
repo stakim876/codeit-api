@@ -1,3 +1,11 @@
+/*
+  복습: 콜백 쿼리를 ok, denied, forged, failed로
+  핵심: readCallback은 error가 access_denied면 denied, code가 없거나 다른 error면 failed, state가 saved와 다르면 forged다.
+  이유: 제공자가 실패를 알릴 때 state가 항상 오지 않아, state 비교를 error보다 먼저 하면 거절을 위조로 읽는다.
+  실행: 아홉 주소가 ok, denied, forged, failed 중 하나와 label로 찍힌다.
+  활용: 수업 콜백 /api/v2/auth/google/callback이 이 순서로 code와 state를 읽어야 한다.
+*/
+
 // ~/instagram-api/lab/p3-46/practice3.js
 
 // 제공자에게 다녀온 브라우저가 연 콜백 주소들 — saved 는 떠나기 전에 쿠키에 저장해 둔 state 다.

@@ -1,3 +1,11 @@
+/*
+  복습: 태그와 리뷰를 잇는 줄이다.
+  핵심: tags는 name과 reviewCount이고, reviewTags의 한 줄은 reviewId와 tagId다.
+  이유: 인기 태그를 줄 때마다 reviewTags를 세지 않으려고 reviewCount를 따로 적는다.
+  실행: practice2.js와 homework2.js가 tags와 reviewTags를 읽고 고친다.
+  활용: 가성비는 reviewCount 4로 가장 많고, 숨긴 리뷰와 답변에는 태그 줄이 없다.
+*/
+
 // ~/instagram-api/lab/p3-56/shop-data.js
 // 리뷰 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 // 이번에는 리뷰 글에 #태그를 쓸 수 있고 태그와 태그가 달린 리뷰의 수를 따로 적어 둔다.

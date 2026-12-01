@@ -1,3 +1,11 @@
+/*
+  복습: 손님 화면에서 입력 중과 끊기를 시험한다.
+  핵심: #text의 input은 inquiry:typing을 ROOM의 방 번호로 보내고, #drop은 POST /dev/drop?user=jaehoon이다.
+  이유: jaehoon 실습 화면의 재연결을 손님 쪽에서 끊어야 10초 막힘을 볼 수 있다.
+  실행: seoyeon은 1번 방, sujin은 2번 방, taeyang은 4번 방으로 inquiry:send가 나간다.
+  활용: inquiry-server.js가 그 이벤트를 user 방에 emit하고 drop이면 403으로 막는다.
+*/
+
 // ~/instagram-api/lab/p3-67/public/customer.js
 // 손님 쪽 시험 화면 - 고른 손님으로 연결하고, 그 손님의 문의방에 보낸다. 칠 때마다 입력 중을 알린다.
 const ROOM = { seoyeon: 1, sujin: 2, taeyang: 4 };

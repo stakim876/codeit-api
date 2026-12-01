@@ -1,9 +1,9 @@
 /*
-  복습: 비밀번호 확인과 사용자 저장
-  핵심: 로그인은 저장한 해시와 입력한 비밀번호를 비교한다. 해시가 없으면 실패다.
-  이유: 해시가 없는 옛 계정은 compare에 넣기 전에 거절해야 한다.
-  실행: checkPassword가 사용자를 찾고 비교한다. setPassword가 해시를 다시 쓴다.
-  활용: 시드와 관리자 스크립트가 setPassword로 비밀번호를 넣는다.
+  복습: 사람 저장, 비밀번호, 프로필, 소셜 계정
+  핵심: 비밀번호는 bcrypt 해시로만 저장하고, 해시가 없으면 로그인 비교는 실패다. 로그인 칸은 사용자 이름, 이메일, 휴대폰 번호를 모양으로 가른다.
+  이유: 해시가 없는 계정은 compare에 넣기 전에 거절해야 비교 시간이 달라지지 않는다. 휴대폰은 숫자만 저장해야 하이픈이 달라도 같은 번호다.
+  실행: checkPassword, createUser, getProfile, searchMembers, updateProfileImage, 소셜 계정 함수가 users 표를 본다.
+  활용: authService와 프로필, 사람 찾기, 관리자 라우터가 이 서비스를 부른다.
 */
 
 // ~/instagram-api/services/userService.js

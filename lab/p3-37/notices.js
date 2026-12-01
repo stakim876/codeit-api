@@ -1,3 +1,11 @@
+/*
+  복습: v2는 data와 error로 감싸기
+  핵심: sendData와 sendError가 res.locals.apiVersion === 2이면 { data }와 { error }로 감싼다.
+  이유: 옛 화면은 값만 읽고, 새 화면은 code, path, timestamp가 필요해서 주소를 /api/v2로 나눈다.
+  실행: 4001번의 GET /api/v2/notices는 { data }이고, 제목 없는 POST는 400 TITLE_REQUIRED다.
+  활용: homework1의 좋아요 목록이 meta.count를 같은 v2 응답에 더한다.
+*/
+
 // ~/instagram-api/lab/p3-37/notices.js
 import express from 'express';
 

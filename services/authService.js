@@ -1,3 +1,11 @@
+/*
+  복습: 가입, 로그인, 세션, 소셜 계정
+  핵심: 가입은 연락처 모양으로 email과 phone을 가른다. 로그인은 사용자 이름, 이메일, 휴대폰 번호를 받고, 확인이 끝나면 startSession이 토큰 둘을 만든다.
+  이유: 비밀번호 로그인과 소셜 로그인이 세션을 따로 만들면 쿠키와 재발급이 갈린다. 이메일이 같다고 소셜 계정을 기존 사람에게 잇지 않는다.
+  실행: login은 비밀번호가 틀리면 401이다. reissue는 Refresh를 회전하고 지금 역할로 Access를 만든다. 이미 이은 소셜 계정은 다시 잇어도 성공이다.
+  활용: authController가 이 함수만 부르고 쿠키는 컨트롤러가 담는다.
+*/
+
 // ~/instagram-api/services/authService.js
 import * as userService from './userService.js';
 import * as sessionService from './sessionService.js';

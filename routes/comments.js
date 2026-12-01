@@ -1,3 +1,11 @@
+/*
+  복습: 게시물 댓글 주소 지도
+  핵심: mergeParams로 게시물 번호를 받고, 모든 요청이 parseId를 지난다. 답글 목록은 /:commentId/replies다.
+  이유: 게시물 번호를 이 라우터가 다시 검사하지 않으면 댓글이 다른 글에 붙는다.
+  실행: GET과 POST /, DELETE /:commentId, GET /:commentId/replies만 받는다.
+  활용: app.js가 /posts/:id/comments에 이 라우터를 붙인다.
+*/
+
 // ~/instagram-api/routes/comments.js
 import express from 'express';
 import * as commentController from '../controllers/commentController.js';

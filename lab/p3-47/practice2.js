@@ -1,3 +1,11 @@
+/*
+  복습: 로그인 전략을 한 함수로 만들기
+  핵심: createLabStrategy가 store, pkce, findOrCreateMember는 같이 쓰고 userInfoURL과 toProfile만 제공자마다 받는다.
+  이유: lab과 talk의 전략을 통째로 복사하면 state 쿠키나 회원 찾기 중 한쪽만 고치게 된다.
+  실행: 4002번의 /login과 /talk은 practice1과 같은 화면이고, 톡 프로필의 id는 문자열이다.
+  활용: homework1.js가 이 함수의 toProfile에 emailVerified를 더한다.
+*/
+
 // ~/instagram-api/lab/p3-47/practice2.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

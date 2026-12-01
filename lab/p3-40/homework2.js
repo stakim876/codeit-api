@@ -1,3 +1,11 @@
+/*
+  복습: 같은 이메일의 로그인 실패를 1분에 다섯 번으로 막기
+  핵심: limitLoginFailures가 1분 안 401이 MAX_FAILURES 5이면 Retry-After와 429를 보낸다.
+  이유: 실패 횟수를 IP에 붙이면 한 계정만 맞히는 시도를 다른 주소로 나누고, 계정에 붙여야 그 이메일을 막는다.
+  실행: 4012번의 POST /login은 다섯 번 401 뒤에 429와 Retry-After 초다. 200이면 그 이메일 기록을 지운다.
+  활용: homework1.js의 DUMMY_HASH 비교를 이 제한이 감싼다.
+*/
+
 // ~/instagram-api/lab/p3-40/homework2.js
 import express from 'express';
 import bcrypt from 'bcrypt';

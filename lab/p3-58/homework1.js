@@ -1,3 +1,11 @@
+/*
+  복습: 사용자 이름 검색을 상세 주소보다 위에 둔다.
+  핵심: GET /api/users/search는 keyword가 빈 문자열이면 빈 배열이고, 있으면 이름 차례로 3명이다.
+  이유: search를 :username 아래에 두면 사용자 이름으로 읽어 404가 난다.
+  실행: keyword가 있으면 id와 username 배열을 4001의 사람 찾기 서버가 준다.
+  활용: practice1.js의 findUser와 리뷰 페이지를 그대로 아래에 둔다.
+*/
+
 // ~/instagram-api/lab/p3-58/homework1.js
 import express from 'express';
 import { z } from 'zod';

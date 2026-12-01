@@ -1,3 +1,11 @@
+/*
+  복습: 글을 쓸 때 해시태그 이름을 추천한다.
+  핵심: prisma.hashtag.findMany는 name이 prefix로 시작하고 postCount가 0보다 큰 것만 고른다.
+  이유: 붙은 게시물이 없는 태그는 추천하지 않고, 수가 같으면 이름 차례다.
+  실행: GET /api/hashtags/suggestions는 기본 5개의 name과 postCount를 4001에서 준다.
+  활용: practice1.js가 리뷰 태그 이름을 같은 방식으로 #을 떼고 소문자로 맞춘다.
+*/
+
 // ~/instagram-api/lab/p3-57/homework1.js
 import express from 'express';
 import { z } from 'zod';

@@ -1,3 +1,11 @@
+/*
+  복습: 게시물 목록, 상세, 작성, 수정, 삭제
+  핵심: 보는 사람과 글쓴이는 본문이 아니라 로그인 정보다. 생성은 201과 Location이다.
+  이유: 작성자를 본문으로 받으면 다른 사람 이름으로 글을 쓸 수 있다. liked는 보는 사람마다 다르다.
+  실행: list와 detail은 userId를 넘기고, update와 remove도 그 번호로 작성자를 가른다. 관리자 삭제는 role을 넘긴다.
+  활용: routes/posts.js가 이 함수들을 주소에 붙인다.
+*/
+
 // ~/instagram-api/controllers/postController.js
 import * as postService from '../services/postService.js';
 import { sendData } from '../responses.js';

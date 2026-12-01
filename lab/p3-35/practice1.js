@@ -1,3 +1,11 @@
+/*
+  복습: 파일과 JSON에 서로 다른 Cache-Control
+  핵심: /photos는 maxAge 1y와 immutable이고, GET /api/me는 Cache-Control private, no-cache다.
+  이유: 이름이 바뀌는 사진은 오래 둬도 되고, 쿠키의 user로 갈리는 내 정보는 그 브라우저에만 둔다.
+  실행: 4001번의 GET /api/notices는 Cache-Control: no-cache이고 GET /api/me는 쿠키의 username이다.
+  활용: practice2는 같은 글을 다시 받을 때 ETag와 304로 본문을 만들지 않는다.
+*/
+
 // ~/instagram-api/lab/p3-35/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

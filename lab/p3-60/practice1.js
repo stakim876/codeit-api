@@ -1,3 +1,11 @@
+/*
+  복습: 구독과 취소를 몇 번 보내도 같은 결과로 만든다.
+  핵심: PUT subscribers/me는 줄이 없을 때만 subscriberCount를 1 올리고 subscribed true를 준다.
+  이유: 나 자신은 findAuthor가 400으로 나 자신은 구독할 수 없다고 막는다.
+  실행: DELETE는 subscribed false와 줄어든 subscriberCount를 4001에서 준다.
+  활용: homework1.js가 이 구독 줄로 구독한 글쓴이의 리뷰만 모은다.
+*/
+
 // ~/instagram-api/lab/p3-60/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

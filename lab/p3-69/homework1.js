@@ -1,3 +1,11 @@
+/*
+  복습: 안 본 알림 수와 읽음을 따로 센다.
+  핵심: GET /api/notifications/unseen은 createdAt이 seenAt보다 늦은 개수고, PATCH /seen은 seenAt만 지금으로 바꾼다.
+  이유: isRead를 그대로 둬야 패널을 열어도 각 알림의 읽음이 바뀌지 않는다.
+  실행: 처음 seenAt은 11월 24일 9시라 unseenCount가 그 뒤 알림 수고, 4074에서 답한다.
+  활용: POST /api/dev/notices가 201로 지금 시각 알림을 더해 unseen이 늘어나는지 본다.
+*/
+
 // ~/instagram-api/lab/p3-69/homework1.js
 import express from 'express';
 

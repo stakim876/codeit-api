@@ -1,3 +1,11 @@
+/*
+  복습: 도움이 돼요 알림을 그 사람 소켓 방으로 보낸다.
+  핵심: PUT이 알림을 넣은 뒤 io.to의 user 작성자 방으로 notification:new와 toItem을 emit한다.
+  이유: DELETE로 알림을 빼면 notification:removed에 id만 보내 그 사람 화면에서 줄을 지운다.
+  실행: 4072에서 watch.html이 연결되면 user 번호 방에 들어가 두 이벤트를 받는다.
+  활용: public/watch.js가 onAny로 받은 이벤트를 적고, 수업 서버의 realtime.js도 http 서버에 Socket.IO를 같은 꼴로 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-69/practice1.js
 import http from 'node:http';
 import express from 'express';

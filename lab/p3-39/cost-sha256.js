@@ -1,3 +1,11 @@
+/*
+  복습: SHA-256으로 예시 10만 번 해시하기
+  핵심: samplePasswords를 돌며 sha256을 부르고, 횟수와 performance.now 차이를 찍는다.
+  이유: 솔트도 bcrypt도 없는 해시가 얼마나 빠른지 알아야 뒤의 솔트와 bcrypt와 비교가 된다.
+  실행: 실행하면 SHA-256으로 10만 번 해시에 걸린 밀리초가 한 줄로 나온다.
+  활용: cost-salted.js는 같은 목록을 다섯 사람의 salt마다 다시 해시한다.
+*/
+
 // ~/instagram-api/lab/p3-39/cost-sha256.js
 import { createHash } from 'node:crypto';
 import { samplePasswords } from './words.js';

@@ -1,3 +1,11 @@
+/*
+  복습: 비밀키를 바꿀 때 옛 키도 잠시 받기
+  핵심: readToken이 LAB_SECRET으로 jwt.verify한 뒤 실패하면 LAB_OLD_SECRET으로 한 번 더 본다.
+  이유: 키를 바꾸는 순간 옛 키로 서명한 토큰을 모두 버리면 로그인 중인 사람이 한꺼번에 풀린다.
+  실행: 4002번의 POST /login은 지금 키로 서명한 token이고, GET /me는 지금 키나 옛 키가 맞으면 { userId }다.
+  활용: practice3.js는 키 두 개 대신 로그아웃한 jti를 revoked에 넣어 토큰 하나를 막는다.
+*/
+
 // ~/instagram-api/lab/p3-42/practice2.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

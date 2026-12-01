@@ -1,3 +1,11 @@
+/*
+  복습: 댓글 목록 쿼리와 작성 본문
+  핵심: 목록은 limit 1~50과 커서다. 본문은 공백을 뗀 1~2200자와 선택 parentId다.
+  이유: parentId가 없으면 원댓글이고 있으면 그 댓글의 답글이다. 글쓴이는 본문으로 받지 않는다.
+  실행: commentListQuerySchema의 기본은 20개, replyListQuerySchema는 3개다.
+  활용: routes/comments.js의 validateQuery와 validateBody가 이 스키마를 쓴다.
+*/
+
 // ~/instagram-api/schemas/commentSchema.js
 import { z } from 'zod';
 

@@ -1,3 +1,11 @@
+/*
+  복습: 로그인 칸 하나로 이메일, 휴대폰, 사용자 이름을 찾는다.
+  핵심: findMember는 @가 있으면 email, PHONE이면 숫자만 남긴 phone, 아니면 username으로 members를 찾는다.
+  이유: 비밀번호가 다르거나 회원이 없으면 어느 쪽이 틀렸는지 말하지 않고 401이다.
+  실행: POST /api/login이 맞으면 username을 4078에서 준다.
+  활용: homework1.js가 같은 findMember 앞에 trim과 소문자를 붙이고 가입을 4080에 둔다.
+*/
+
 // ~/instagram-api/lab/p3-70/practice1.js
 import express from 'express';
 

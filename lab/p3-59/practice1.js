@@ -1,3 +1,11 @@
+/*
+  복습: 아직 안 쓴 내 사진만 프로필로 연결한다.
+  핵심: PUT /api/users/:username/photo는 reviewId와 profileUserId가 null인 내 upload만 고친다.
+  이유: 남의 사진이나 이미 리뷰에 붙은 사진을 프로필로 쓰면 기록이 두 곳에 걸린다.
+  실행: 성공하면 profileImage이고, 조건이 아니면 400으로 아직 아무 데도 쓰지 않은 사진만 된다고 답한다.
+  활용: homework1.js가 DELETE로 profileUserId 기록과 files를 지운다.
+*/
+
 // ~/instagram-api/lab/p3-59/practice1.js
 import path from 'node:path';
 import express from 'express';

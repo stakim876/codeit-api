@@ -1,3 +1,11 @@
+/*
+  복습: 재발급이 실패하면 다시 로그인하라고 보여 준다.
+  핵심: reissue가 throw하면 setStatus로 다시 로그인해 주세요를 보여 준다.
+  이유: sessions가 비면 /api/reissue가 401이라 새 토큰이 없고 연결을 다시 열면 안 된다.
+  실행: TOKEN_EXPIRED가 아니면 return하고, 재발급이 되면 socket.connect로 4079에 다시 붙는다.
+  활용: practice2.js는 재발급 실패를 잡지 않고, notice-server.js의 /api/dev/end-sessions가 이 실패를 만든다.
+*/
+
 // ~/instagram-api/lab/p3-70/public/homework2.js
 const log = (line) => {
   document.querySelector('#log').textContent += `${line}\n`;

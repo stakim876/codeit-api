@@ -1,3 +1,11 @@
+/*
+  복습: 태그 하나에 달린 리뷰를 최신순으로 나눈다.
+  핵심: GET /api/tags/:name/reviews는 #을 떼고 소문자로 찾은 뒤 없으면 404다.
+  이유: 태그가 없는 404와 리뷰가 모두 떨어진 태그의 빈 목록은 다르다.
+  실행: 기본 limit 3으로 items, hasNext, nextCursor를 4001에서 준다.
+  활용: homework1.js는 같은 이름 규칙을 게시물 해시태그 추천에 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-57/practice1.js
 import express from 'express';
 import { z } from 'zod';

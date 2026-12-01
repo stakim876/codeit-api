@@ -1,3 +1,11 @@
+/*
+  복습: 소켓 이벤트 결과를 ack로 돌려준다.
+  핵심: inquiry:send의 reply는 방이 없으면 error를, 저장되면 data에 message를 담아 ack한다.
+  이유: emit만 하면 보낸 화면이 거절됐는지 저장됐는지 모른다.
+  실행: content가 비거나 500자를 넘으면 ack는 1~500자 error를 돌려준다.
+  활용: homework1.js가 inquiry:typing을 상대 user 방에만 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-64/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

@@ -1,3 +1,11 @@
+/*
+  복습: 기한이 지난 Access만 새 토큰으로 바꾸기
+  핵심: getPosts가 error.code TOKEN_EXPIRED일 때만 refreshToken 쿠키로 POST /api/v2/auth/reissue를 부른다.
+  이유: 위조나 엉터리 토큰까지 재발급하면 실패한 토큰이 로그인으로 이어진다.
+  실행: node lab/p3-44/practice3.js 뒤에 붙인 토큰으로 게시물을 부르고, 기한만 지났으면 재발급 뒤 다시 200에 가깝게 찍힌다.
+  활용: expired-token.js가 expiresIn -60으로 이 실습에 넣을 기한 지난 토큰을 만든다.
+*/
+
 // ~/instagram-api/lab/p3-44/practice3.js
 // 화면 없이 수업 백엔드에 로그인하고, 명령 뒤에 붙인 토큰으로 게시물을 부른다 — 쿠키는 손으로 다룬다.
 // 쓰는 법: node lab/p3-44/practice3.js 붙여-넣을-토큰

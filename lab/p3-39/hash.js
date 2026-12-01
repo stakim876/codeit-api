@@ -1,3 +1,11 @@
+/*
+  복습: 같은 글자는 같은 SHA-256
+  핵심: sha256이 createHash('sha256').digest('hex')로 항상 64글자를 만든다.
+  이유: 비밀번호를 그대로 두면 저장소가 드러날 때 원문이 보이고, 해시는 같은 입력을 같은 출력으로 바꾼다.
+  실행: jaehoon1234를 두 번 찍으면 같고, jaehoon1235는 다르며, 긴 문장도 64글자다.
+  활용: salt.js가 이 sha256 앞에 randomBytes로 만든 솔트를 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-39/hash.js
 import { createHash } from 'node:crypto';
 

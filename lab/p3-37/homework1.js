@@ -1,3 +1,11 @@
+/*
+  복습: 목록 개수를 meta에 두기
+  핵심: sendData(res, names, { count: names.length })가 v2에서 { data, meta }를 만든다.
+  이유: 좋아요를 누른 사람 수는 이름 배열과 다른 정보라 data 안에 섞지 않는다.
+  실행: 4011번의 GET /api/v2/posts/1/likers는 data가 세 이름이고 meta.count가 3이다. 없는 글은 404 POST_NOT_FOUND다.
+  활용: notices.js의 sendError가 v2 에러를 { error: { code, message, path, timestamp } }로 맞춘다.
+*/
+
 // ~/instagram-api/lab/p3-37/homework1.js
 import express from 'express';
 

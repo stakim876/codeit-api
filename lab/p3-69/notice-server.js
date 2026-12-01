@@ -1,3 +1,11 @@
+/*
+  복습: 개발용 요청으로 알림 소켓 이벤트를 만든다.
+  핵심: POST /api/dev/notices는 notification:new를 user:sujin에 emit하고, DELETE는 notification:removed다.
+  이유: POST /api/dev/notices/:id/again은 같은 알림을 한 번 더 보내 화면이 줄을 늘리는지 본다.
+  실행: 4073 목록은 1초 뒤 LIMIT 5이고, 연결은 user 쿼리로 user 그이름 방에 들어간다.
+  활용: homework2-server.js가 이 이벤트에 unseen과 seen을 4075에서 더한다.
+*/
+
 // ~/instagram-api/lab/p3-69/notice-server.js
 import express from 'express';
 import cors from 'cors';

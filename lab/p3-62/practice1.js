@@ -1,3 +1,11 @@
+/*
+  복습: 웹소켓으로 경매 가격을 모두에게 알린다.
+  핵심: type이 bid이고 price가 더 크면 wss.clients 전원에 type price를 보낸다.
+  이유: 지금 가격 이하는 보낸 socket에만 type rejected다.
+  실행: 4004에서 붙으면 그 연결만 price 10000과 bidder null을 먼저 받는다.
+  활용: practice2.js가 같은 입찰을 socket.io 방 item 번호로 나눈다.
+*/
+
 // ~/instagram-api/lab/p3-62/practice1.js
 import express from 'express';
 import { WebSocketServer } from 'ws';

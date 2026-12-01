@@ -1,3 +1,11 @@
+/*
+  복습: 톡이 보낸 연결 끊기 알림 받기
+  핵심: POST /talk/unlink-webhook은 Authorization이 TalkAK와 TALK_ADMIN_KEY일 때만 provider talk, user_id 연결을 지우고 200을 준다.
+  이유: 이 주소를 아무나 부르면 남의 연결을 지울 수 있고, 톡은 같은 알림을 다시 보내므로 이미 없어도 200이다.
+  실행: 4002번에 키가 틀린 POST는 401이고, app_id가 lab-talk이 아니면 400, 성공은 200이며 sessions는 그대로다.
+  활용: talk-server.js의 notifyUnlink가 TalkAK adminKey로 이 주소를 부른다.
+*/
+
 // ~/instagram-api/lab/p3-48/homework2.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

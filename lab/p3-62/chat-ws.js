@@ -1,3 +1,11 @@
+/*
+  복습: 웹소켓으로 채팅과 입력 중을 나눈다.
+  핵심: message의 type이 typing이면 보낸 socket은 빼고 나머지 client.send만 한다.
+  이유: JSON이 아니면 catch에서 return해서 그 프레임을 버린다.
+  실행: 4002에 붙으면 연결 수가 터미널에 찍히고, typing이 아닌 JSON은 모든 연결로 다시 나간다.
+  활용: ws-client.js가 ws://localhost:4002로 인사 한 줄을 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-62/chat-ws.js
 import express from 'express';
 import { WebSocketServer } from 'ws';

@@ -1,3 +1,11 @@
+/*
+  복습: 상대가 보낸 안 읽은 문의만 읽음으로 바꾼다.
+  핵심: PATCH messages/read는 senderId가 내가 아니고 isRead가 false인 메시지만 true로 바꾼다.
+  이유: 내가 보낸 글까지 읽음으로 바꾸면 상대가 읽었는지 사라진다.
+  실행: readCount를 4001에서 주고, 이미 다 읽었으면 0이다.
+  활용: homework2.js가 지운 시각 뒤의 메시지만 같은 목록에서 보여 준다.
+*/
+
 // ~/instagram-api/lab/p3-63/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

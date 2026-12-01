@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰를 고치면서 태그 수만 맞춘다.
+  핵심: syncTags는 빠진 이름만 removeTags하고 새 이름만 addTags해서 reviewCount를 움직인다.
+  이유: 글을 바꾸기 전에 extractTags가 400이면 태그와 본문이 어긋나지 않는다.
+  실행: PATCH /api/reviews/:id는 tags가 든 review를 4001에서 주고, GET /api/tags는 로그인 없이 목록이다.
+  활용: homework2.js가 addTags와 removeTags를 작성과 삭제에 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-56/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

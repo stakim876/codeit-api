@@ -1,3 +1,11 @@
+/*
+  복습: 실시간 알림과 안 본 개수를 한 서버에 둔다.
+  핵심: PATCH /api/notifications/seen은 seenAt을 지금으로 두고 unseenCount 0을 4075에서 준다.
+  이유: notification:new로 온 알림은 패널을 열기 전이라 unseen에 세고, isRead와는 따로다.
+  실행: POST /api/dev/notices는 201 뒤 user:sujin에 notification:new를 보낸다.
+  활용: homework1.js는 소켓 없이 같은 unseen과 seen을 4074에서만 준다.
+*/
+
 // ~/instagram-api/lab/p3-69/homework2-server.js
 import express from 'express';
 import cors from 'cors';

@@ -1,3 +1,11 @@
+/*
+  복습: 댓글 작성자와 글 작성자만 삭제
+  핵심: removeComment가 없으면 404, 작성자도 글 작성자도 아니면 403을 던진다.
+  이유: 로그인만 확인하면 남의 댓글을 지울 수 있어, 댓글 authorId와 글 authorId를 userId와 비교한다.
+  실행: 4003번의 GET /comments는 누구나 보고, DELETE /comments/1은 그 사람이나 글 작성자만 200이다.
+  활용: 수업 미들웨어 requireLogin이 401을 넘기면 아래 에러 핸들러가 err.status로 답한다.
+*/
+
 // ~/instagram-api/lab/p3-41/practice3.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

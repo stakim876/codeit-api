@@ -1,3 +1,11 @@
+/*
+  복습: 토큰의 role이 ADMIN일 때만 삭제
+  핵심: requireAdmin이 res.locals.role이 ADMIN이 아니면 403을 보내고, DELETE는 requireToken 다음에 이 함수를 둔다.
+  이유: 서명이 맞는 토큰이라도 역할이 USER면 공지를 지우면 안 된다.
+  실행: 4002번의 GET /notices는 누구나 보고, USER 토큰의 DELETE /notices/1은 403, 없는 id는 404다.
+  활용: practice3.js가 토큰의 role 뒤에 수업 서버 /api/v2/auth/me로 지금 역할을 다시 본다.
+*/
+
 // ~/instagram-api/lab/p3-43/practice2.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

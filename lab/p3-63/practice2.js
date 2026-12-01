@@ -1,3 +1,11 @@
+/*
+  복습: 남의 문의방 메시지는 없는 방과 같이 404다.
+  핵심: findMyInquiry가 없으면 GET /api/inquiries/:id/messages는 404로 그런 문의방은 없어요라고 답한다.
+  이유: 없는 방과 남의 방을 다른 코드로 나누면 방 번호가 있는지만 알려 주게 된다.
+  실행: 내 방이면 id, senderId, content, isRead, createdAt를 늦은 순으로 4001에서 준다.
+  활용: homework1.js가 이 목록 뒤에 읽음 PATCH를 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-63/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

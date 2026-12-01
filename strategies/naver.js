@@ -1,3 +1,11 @@
+/*
+  복습: 네이버 로그인 설정
+  핵심: 사용자 정보는 response 안에 있다. 네이버는 이메일 확인 여부를 주지 않아 emailVerified는 false다.
+  이유: 확인되지 않은 이메일을 확인된 것으로 저장하면 그 주소의 주인으로 계정이 생긴다.
+  실행: toProfile이 response.id, email, name을 우리 이름으로 맞춘다. prompt는 login이다.
+  활용: app.js가 passport.use('naver', naverStrategy)로 등록한다.
+*/
+
 // ~/instagram-api/strategies/naver.js
 import { createSocialStrategy } from './createSocialStrategy.js';
 

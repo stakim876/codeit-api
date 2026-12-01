@@ -1,3 +1,11 @@
+/*
+  복습: 돌아올 주소를 제공자마다 두기
+  핵심: lab의 callbackURL은 /callback이고 talk은 /talk/callback이며, logCallback이 path와 전략 이름을 찍는다.
+  이유: 주소가 곧 어느 제공자에게서 돌아왔는지라서, 한 주소로 합치면 전략을 다른 곳에서 골라야 한다.
+  실행: 4002번 터미널에 [콜백] path, 전략, 돌아온 state가 찍히고 성공하면 /me다.
+  활용: one-callback.js는 이 주소 둘을 /callback 하나로 합치고 lab_provider 쿠키로 전략을 고른다.
+*/
+
 // ~/instagram-api/lab/p3-47/homework2.js
 // 돌아올 주소를 제공자마다 따로 둔 서비스 — 인가 서버는 /callback, 톡은 /talk/callback.
 import { randomBytes, randomUUID } from 'node:crypto';

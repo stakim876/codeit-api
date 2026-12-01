@@ -1,3 +1,11 @@
+/*
+  복습: 프로필 실습이 읽는 사용자, 올린 기록, 파일 이름이다.
+  핵심: uploads는 fileName, uploaderId, reviewId, profileUserId이고 files는 cat.jpg 같은 이름 Set이다.
+  이유: sujin의 profileImage는 바깥 주소라 올린 기록이 없다.
+  실행: practice1.js와 homework1.js가 이 배열과 Set을 읽고 고친다.
+  활용: cake.jpg는 reviewId 5라 프로필로 못 쓰고, cat.jpg는 아직 아무 데도 안 쓴 yuna의 사진이다.
+*/
+
 // ~/instagram-api/lab/p3-59/photo-data.js
 // 글쓴이 사진 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스와 uploads 폴더 대신 메모리에 둔다.
 

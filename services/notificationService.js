@@ -1,3 +1,11 @@
+/*
+  복습: 알림을 남기고, 커밋 뒤에 연결로 보내기
+  핵심: notify는 트랜잭션 안에서 행만 남기고 번호를 돌려준다. pushNew와 pushRemoved는 커밋 뒤에 연결로 보낸다. 받는 사람이 보낸 사람이면 남기지 않는다.
+  이유: 커밋 전에 보내면 롤백된 알림이 화면에 남고, 지운 행은 알림도 함께 사라져 지운 뒤에는 번호를 찾지 못한다.
+  실행: getNotifications는 늦은 순 커서로 나눈다. countUnseen은 패널을 연 시각 이후다. markAsRead는 내 알림만 읽고 없으면 404다.
+  활용: 좋아요, 댓글, 팔로우, 멘션이 notify를 부르고, 그 서비스가 커밋 뒤에 pushNew를 부른다.
+*/
+
 // ~/instagram-api/services/notificationService.js
 import { prisma } from '../db.js';
 import { encodeCursor, decodeCursor } from '../utils/cursor.js';

@@ -1,3 +1,11 @@
+/*
+  복습: Refresh 쿠키는 /auth에만 실리게
+  핵심: labRefresh는 path /auth로 심고, clearCookie('labRefresh', { path: '/auth' })로 같은 path를 적어 지운다.
+  이유: path가 다르면 다른 쿠키라 로그아웃이 Access만 지우고 Refresh는 남긴다.
+  실행: 4001번에서 로그인 뒤 GET /posts의 cookies에는 labAccess만 있고, POST /auth/refresh에는 labRefresh도 있다.
+  활용: homework1.js의 clubRefresh가 같은 path /auth와 clearCookie 옵션을 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-44/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

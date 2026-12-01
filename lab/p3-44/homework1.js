@@ -1,3 +1,11 @@
+/*
+  복습: Refresh를 쓸 때마다 비밀값 회전
+  핵심: POST /auth/refresh가 secretHash와 맞으면 previousHash에 옛 해시를 남기고 새 secret으로 clubRefresh를 다시 준다.
+  이유: 이미 쓴 Refresh가 다시 오면 훔친 토큰일 수 있어 그 로그인 기록 자체를 지운다.
+  실행: 4011번의 로그인 뒤 Access가 지나면 GET /me는 401 code TOKEN_EXPIRED이고, /auth/refresh는 새 쿠키 둘을 준다.
+  활용: homework1-expired-token.js가 CLUB_SECRET으로 기한이 지난 1번 토큰을 만들어 이 401을 보게 한다.
+*/
+
 // ~/instagram-api/lab/p3-44/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

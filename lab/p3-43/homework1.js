@@ -1,3 +1,11 @@
+/*
+  복습: 첫 가입자만 운영진
+  핵심: POST /members는 첫 회원의 role만 MANAGER로 두고, requireManager가 아니면 GET /members와 DELETE를 403으로 막는다.
+  이유: 역할을 본문으로 받으면 누구나 운영진이 되고, 자기 자신을 내보내면 운영진이 0명이 된다.
+  실행: 4011번의 첫 가입자는 로그인 뒤 GET /members가 되고, DELETE /members/자기id는 400이다.
+  활용: p3-44의 homework1.js가 이 역할 토큰에 5분짜리 Access와 Refresh 회전을 더한다.
+*/
+
 // ~/instagram-api/lab/p3-43/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

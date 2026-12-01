@@ -1,3 +1,11 @@
+/*
+  복습: 입력 중은 저장하지 않고 상대에게만 알린다.
+  핵심: inquiry:typing은 findMyInquiry가 있고 typing이 boolean일 때만 otherId의 user 방으로 emit한다.
+  이유: 입력 중은 기록이 아니라서 messages에 push하지 않는다.
+  실행: 4001에서 상대 화면만 inquiryId, senderId, typing을 받는다.
+  활용: homework2.js가 inquiry:read로 안 읽은 메시지를 읽고 상대에게 알린다.
+*/
+
 // ~/instagram-api/lab/p3-64/homework1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

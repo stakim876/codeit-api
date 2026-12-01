@@ -1,3 +1,11 @@
+/*
+  복습: 알림을 한 번에 읽음으로 바꾼다.
+  핵심: PATCH /api/notifications/read는 isRead가 false인 notices만 true로 바꾸고 readCount를 준다.
+  이유: 이미 읽은 줄까지 세면 화면이 바꾼 수를 알림 배지에 잘못 쓴다.
+  실행: GET /api/notifications는 LIMIT 5와 nextCursor를 1초 뒤에 4070에서 준다.
+  활용: notice-server.js는 이 모두 읽기 없이 4069에서 한 건 PATCH만 한다.
+*/
+
 // ~/instagram-api/lab/p3-68/homework1.js
 import express from 'express';
 import cors from 'cors';

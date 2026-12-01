@@ -1,3 +1,11 @@
+/*
+  복습: 비밀번호 찾기는 가입 여부와 같은 응답
+  핵심: POST /password-reset은 회원이 있든 없든 같은 message로 답하고, sendResetMail은 기다리지 않는다.
+  이유: 없는 이메일만 다른 문장이나 다른 시간으로 답하면 그 주소의 가입 여부가 드러난다.
+  실행: 4002번의 POST /password-reset은 항상 같은 JSON이고, 가입한 이메일이면 터미널에 메일을 보냈다는 줄이 남는다.
+  활용: practice2-check.js가 가입한 주소와 없는 주소의 상태 코드와 평균 시간을 나란히 찍는다.
+*/
+
 // ~/instagram-api/lab/p3-40/practice2.js
 import express from 'express';
 import { setTimeout as sleep } from 'node:timers/promises';

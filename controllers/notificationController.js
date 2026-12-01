@@ -1,3 +1,11 @@
+/*
+  복습: 내 알림 목록, 안 본 수, 봄, 읽음
+  핵심: 누구의 알림인지는 로그인 정보로만 정한다.
+  이유: 주소에 사용자 번호를 두면 남의 알림을 읽을 수 있다.
+  실행: list는 커서 페이지, unseen은 수, seen은 패널을 연 기록, read는 한 건을 읽음으로 바꾼다.
+  활용: routes/notifications.js가 이 함수들을 주소에 붙인다.
+*/
+
 // ~/instagram-api/controllers/notificationController.js
 import * as notificationService from '../services/notificationService.js';
 import { sendData } from '../responses.js';

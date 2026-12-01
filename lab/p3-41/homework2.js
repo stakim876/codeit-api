@@ -1,3 +1,11 @@
+/*
+  복습: 비밀번호를 바꾸면 다른 기기 로그아웃
+  핵심: PATCH /me/password가 setPassword 뒤에 session.deleteMany로 readSessionId(req)가 아닌 세션만 지운다.
+  이유: 비밀번호를 바꾼 이유는 다른 기기의 로그인을 끊는 것인데, 이 요청의 세션까지 지우면 방금 바꾼 사람이 풀린다.
+  실행: 4012번의 성공 응답은 { message, signedOut }이고, 지금 비밀번호가 틀리면 400이다.
+  활용: 수업 userService.checkPassword와 setPassword, 그리고 requireLogin이 이 라우트 앞에 있다.
+*/
+
 // ~/instagram-api/lab/p3-41/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

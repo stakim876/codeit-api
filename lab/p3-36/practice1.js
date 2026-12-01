@@ -1,3 +1,11 @@
+/*
+  복습: 해시태그 이름을 한 함수로 맞추기
+  핵심: normalize가 앞뒤 공백과 #을 뺀 소문자로 만들고, addTag의 created가 201과 200을 가른다.
+  이유: #Seoul과 seoul을 다른 태그로 저장하면 같은 주제가 두 개가 된다.
+  실행: 4001번의 GET /api/tags는 seoul, busan, jeju이고, seoul을 다시 POST하면 200과 created false다.
+  활용: practice2/services/tagService.js가 이 normalize와 addTag를 라우트 밖으로 옮긴다.
+*/
+
 // ~/instagram-api/lab/p3-36/practice1.js
 import express from 'express';
 

@@ -1,3 +1,11 @@
+/*
+  복습: OAuth state와 PKCE를 쿠키에 두기
+  핵심: 떠나기 전에 state와 code_verifier를 쿠키에 두고, 돌아올 때 주소의 state가 쿠키와 같을 때만 verifier를 돌려준다. 한 번 쓰면 지운다.
+  이유: 서버에 세션이 없어 메모리에 두면 다른 프로세스에서는 그 값을 못 찾는다. state가 없으면 다른 사이트가 로그인을 대신 끝낼 수 있다.
+  실행: 쿠키는 httpOnly, lax, path /api/v2/auth, 10분이다. 이름은 제공자마다 다르다.
+  활용: createSocialStrategy가 createStateStore(provider)를 Passport store로 넣는다.
+*/
+
 // ~/instagram-api/strategies/stateStore.js
 import { randomBytes } from 'node:crypto';
 

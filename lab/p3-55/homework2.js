@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰 목록에 답변 개수만 싣는다.
+  핵심: toItem의 replyCount는 parentId가 그 리뷰 id인 글의 길이다.
+  이유: 답변 본문까지 실으면 목록이 커지고, 숨긴 리뷰와 답변은 목록 행이 아니다.
+  실행: GET /api/products/:id/reviews는 replyCount가 든 배열을 4001에서 준다.
+  활용: practice1.js가 그 개수 대신 답변 페이지를 나눠 준다.
+*/
+
 // ~/instagram-api/lab/p3-55/homework2.js
 import express from 'express';
 import { users, products, reviews } from './shop-data.js';

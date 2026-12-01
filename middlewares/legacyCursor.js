@@ -1,3 +1,11 @@
+/*
+  복습: 숫자만 있는 옛 게시물 커서를 받기
+  핵심: cursor가 숫자만이면 그 게시물의 시각과 번호로 지금 커서를 만들어 바꿔 둔다. 그 글이 없으면 빈 목록으로 끝낸다.
+  이유: 이미 배포된 화면은 번호 커서를 보내고, 그 요청을 갑자기 400으로 돌리면 그 화면이 멈춘다.
+  실행: 옛 커서에만 Deprecation 헤더를 붙인다. 새 커서는 그대로 next한다.
+  활용: routes/posts.js의 GET / 가 validateQuery 다음에 이 미들웨어를 둔다.
+*/
+
 // ~/instagram-api/middlewares/legacyCursor.js
 import * as postService from '../services/postService.js';
 import { sendData } from '../responses.js';

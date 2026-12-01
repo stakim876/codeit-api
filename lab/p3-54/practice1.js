@@ -1,3 +1,11 @@
+/*
+  복습: 로그인한 사람이 리뷰를 달고 리뷰 수를 올린다.
+  핵심: createReview는 res.locals.userId로 글쓴이를 정하고 changeReviewCount(product, 1) 뒤 201을 준다.
+  이유: 글쓴이를 본문에 받으면 남의 이름으로 글을 쓸 수 있다.
+  실행: POST /api/products/:id/reviews는 review와 reviewCount를 4001에서 준다.
+  활용: practice2.js가 같은 숫자를 지울 때 내린다.
+*/
+
 // ~/instagram-api/lab/p3-54/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

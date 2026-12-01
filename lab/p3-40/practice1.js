@@ -1,3 +1,11 @@
+/*
+  복습: 지금 비밀번호가 맞을 때만 바꾸기
+  핵심: PATCH /members/:email/password가 bcrypt.compare(currentPassword, passwordHash)에 성공할 때만 hash를 교체한다.
+  이유: 로그인된 쿠키만으로 비밀번호를 바꾸면 그 브라우저를 연 사람이 비밀번호를 가져간다.
+  실행: 4001번의 POST /login은 맞으면 { email }, 틀리면 401이고, 8자 미만의 새 비밀번호는 400이다.
+  활용: homework2.js가 이 비교 위에 이메일별 429 제한을 얹는다.
+*/
+
 // ~/instagram-api/lab/p3-40/practice1.js
 import express from 'express';
 import bcrypt from 'bcrypt';

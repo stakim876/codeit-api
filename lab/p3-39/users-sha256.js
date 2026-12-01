@@ -1,3 +1,11 @@
+/*
+  복습: 솔트 없이 저장한 사용자 다섯 명
+  핵심: users의 각 줄은 username과 hash이고, dahye와 seungwoo의 hash는 같은 64글자다.
+  이유: SHA-256만 저장하면 같은 비밀번호가 같은 해시로 남아 누가 같은 비밀번호인지 보인다.
+  실행: 이 파일은 출력하지 않고, 다른 실습이 import하지도 않는다. 솔트 없는 표만 보여 준다.
+  활용: users-salted.js가 같은 다섯 사람에게 salt를 붙인 표를 두고, cost-salted.js와 homework2.js가 그 표를 읽는다.
+*/
+
 // ~/instagram-api/lab/p3-39/users-sha256.js
 // 비밀번호를 SHA-256 해시로만 바꿔 저장한 users 테이블이 이런 모양이라고 해 보자.
 export const users = [

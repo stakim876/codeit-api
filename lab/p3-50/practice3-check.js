@@ -1,3 +1,11 @@
+/*
+  복습: attachUpload가 동시에 한 기록만 고치는지 확인한다.
+  핵심: 같은 fileName을 두 postId에 Promise.all로 넣으면 결과는 true와 false 하나뿐이다.
+  이유: where에 fileName이 빠지면 확인용이 아닌 기록의 postId까지 바뀐다.
+  실행: 터미널에 동시 적기, minji 사진, 다른 사진이 그대로인지를 찍고 확인용 행을 지운다.
+  활용: practice3.js의 updateMany가 이 확인의 대상이다.
+*/
+
 // ~/instagram-api/lab/p3-50/practice3-check.js
 // practice3.js 의 attachUpload 를 확인한다 — 확인용 게시물 둘과 사진 기록 셋을 만들었다가 끝나면 지운다.
 // 사진 파일은 만들지 않는다. 게시물에 적히는지는 기록만 보면 알 수 있다.

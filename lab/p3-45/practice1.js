@@ -1,3 +1,11 @@
+/*
+  복습: state와 PKCE를 쿠키에 잠시 두기
+  핵심: stateStore.store가 lab_state와 lab_verifier 쿠키를 심고, verify가 state가 다르면 false를 넘긴다.
+  이유: 인가 서버를 다녀오는 사이에 state를 잃으면 다른 사람이 시작한 로그인의 code를 받을 수 있다.
+  실행: 4002번의 GET /login이 4001 인가 서버로 보내고, 성공한 /callback은 provider lab과 id, email JSON이다.
+  활용: homework1.js가 이 stateStore 뒤에 findOrCreateMember와 labSession 쿠키를 붙인다.
+*/
+
 // ~/instagram-api/lab/p3-45/practice1.js
 import { randomBytes } from 'node:crypto';
 import express from 'express';

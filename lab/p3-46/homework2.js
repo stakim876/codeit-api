@@ -1,3 +1,11 @@
+/*
+  복습: 제공자 응답을 3초에서 끊기
+  핵심: userProfile의 fetch가 AbortSignal.timeout(PROVIDER_TIMEOUT)이고, TimeoutError는 PROVIDER_TIMEOUT으로 첫 화면에 간다.
+  이유: 제공자가 멈추면 콜백 요청도 끝까지 기다려 로그인 화면이 그대로 돈다.
+  실행: 4002번에서 톡이 3초 안에 /v2/me를 못 주면 /?error=PROVIDER_TIMEOUT과 그 문장이 나온다.
+  활용: talk-server.js의 TALK_DELAY를 5000으로 띄우면 이 시간 제한에 걸린다.
+*/
+
 // ~/instagram-api/lab/p3-46/homework2.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

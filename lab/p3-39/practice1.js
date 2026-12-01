@@ -1,3 +1,11 @@
+/*
+  복습: 솔트와 해시로 비밀번호 확인하기
+  핵심: checkPassword가 sha256(saved.salt + password)를 saved.hash와 비교한다.
+  이유: 저장해 둔 것은 원문이 아니라 솔트와 해시라, 로그인할 때도 같은 솔트를 붙여야 한다.
+  실행: qwer1234는 true, qwer1235는 false이고, 같은 비밀번호를 두 번 해시하면 hash가 다르다.
+  활용: salt.js의 hashPassword가 이 확인에 필요한 salt와 hash를 만든다.
+*/
+
 // ~/instagram-api/lab/p3-39/practice1.js
 import { createHash, randomBytes } from 'node:crypto';
 

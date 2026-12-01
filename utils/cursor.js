@@ -1,3 +1,11 @@
+/*
+  복습: 시각과 번호 커서를 접고 풀기
+  핵심: 커서는 마지막 행의 시각과 번호를 base64url로 접은 문자열이다. 풀린 값은 그 시각 필드와 int32 id여야 한다.
+  이유: 커서는 다시 들어오는 값이라 모양이 틀리면 쿼리에 넣기 전에 400이어야 한다. try를 JSON.parse에만 감싸야 우리 실수가 400으로 숨지 않는다.
+  실행: encodeCursor와 decodeCursor의 시각 필드 기본값은 createdAt이다. 틀리면 INVALID_CURSOR다.
+  활용: 게시물, 댓글, 대화, 알림, 팔로우 목록이 이 함수로 다음 페이지를 잇는다.
+*/
+
 // ~/instagram-api/utils/cursor.js
 import { z } from 'zod';
 import { BadRequestError } from '../errors.js';

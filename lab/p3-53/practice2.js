@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰 목록을 방향이 든 커서로 나눈다.
+  핵심: encodeOrderCursor는 order와 점과 encodeCursor를 붙이고, 방향이 다르면 400이다.
+  이유: 공용 커서는 시각과 번호만 담아서 정렬이 바뀌면 다음 줄을 정할 수 없다.
+  실행: limit보다 하나 더 잘라 hasNext와 nextCursor가 있는 객체를 4001에서 준다.
+  활용: homework2.js는 한 방향이라 encodeCursor만 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-53/practice2.js
 import express from 'express';
 import { z } from 'zod';

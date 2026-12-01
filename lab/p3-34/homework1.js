@@ -1,3 +1,11 @@
+/*
+  복습: 빼기로 한 필드를 응답과 문서에 함께 두기
+  핵심: noticeSchema가 content와 같은 값을 body에도 담고, body는 deprecated다.
+  이유: 옛 화면은 body를 읽고 새 화면은 content를 읽어서, 필드를 빼기 전에 같은 값을 둘 다 보낸다.
+  실행: 4011번의 GET /api/notices/1은 id, title, content, body이고 /docs에 그 스키마가 있다.
+  활용: homework2는 필드 하나가 아니라 목록 응답 전체의 끝나는 날을 Sunset으로 문서에 적는다.
+*/
+
 // ~/instagram-api/lab/p3-34/homework1.js
 import express from 'express';
 import { z } from 'zod';

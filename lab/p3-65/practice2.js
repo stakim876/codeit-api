@@ -1,3 +1,11 @@
+/*
+  복습: 지운 뒤에 메시지가 오면 문의방이 다시 보이게 한다.
+  핵심: isVisibleTo는 clearedAt이 없거나 lastMessageAt이 그 시각보다 늦을 때만 true다.
+  이유: 지운 시각만 보면 그 뒤에 온 새 메시지를 목록에서 놓친다.
+  실행: DELETE /api/inquiries/:id는 204이고, 그 시각 뒤 메시지가 없으면 GET 목록에서 빠진다.
+  활용: homework1.js가 같은 보이는 방을 lastMessageAt과 id 커서로 나눈다.
+*/
+
 // ~/instagram-api/lab/p3-65/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

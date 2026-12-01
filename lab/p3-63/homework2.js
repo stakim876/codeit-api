@@ -1,3 +1,11 @@
+/*
+  복습: 문의방을 내 쪽에서만 지운다.
+  핵심: DELETE /api/inquiries/:id는 myClearedField에 지금 시각을 적고 204로 끝낸다.
+  이유: 상대의 clearedAt은 그대로라 상대 목록과 메시지는 남는다.
+  실행: 목록과 메시지 GET은 내가 지운 시각 뒤의 글만 4001에서 준다.
+  활용: homework1.js의 읽음 PATCH를 이 파일이 그대로 둔다.
+*/
+
 // ~/instagram-api/lab/p3-63/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

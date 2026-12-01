@@ -1,3 +1,11 @@
+/*
+  복습: 내 리뷰에 내가 누른 도움이 돼요는 알림이 없다.
+  핵심: helpfuls 4번은 sujin이 3번 리뷰에 누른 줄이고, notifications에는 helpfulId 4가 없다.
+  이유: 자기 리뷰에 누른 것을 알리면 받은 알림 목록에 내가 나온다.
+  실행: practice1.js가 이 배열로 4072의 PUT과 DELETE와 소켓 이벤트를 만든다.
+  활용: p3-68의 helpful-data.js에는 이 4번 줄이 없다.
+*/
+
 // ~/instagram-api/lab/p3-69/helpful-data.js
 // «도움이 돼요» 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 

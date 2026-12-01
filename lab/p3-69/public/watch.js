@@ -1,3 +1,11 @@
+/*
+  복습: 브라우저에서 알림 소켓 이벤트를 적는다.
+  핵심: io가 4072로 붙고, connect_error면 error.message를 #status에 쓴다.
+  이유: onAny는 이벤트 이름을 가리지 않아서 notification:new와 notification:removed를 같은 목록에 남긴다.
+  실행: 연결되면 연결됐어요이고, 받은 payload는 JSON.stringify로 #list에 한 줄씩 붙는다.
+  활용: practice1.js가 user 번호 방으로 그 이벤트를 emit한다.
+*/
+
 // ~/instagram-api/lab/p3-69/public/watch.js
 const status = document.querySelector('#status');
 const list = document.querySelector('#list');

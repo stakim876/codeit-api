@@ -1,3 +1,11 @@
+/*
+  복습: 댓글을 오래된 순 커서로 나누기
+  핵심: encodeCursor가 createdAt과 id를 base64url로 담고, afterCursor가 그 둘보다 뒤인 댓글만 고른다.
+  이유: 댓글은 오래된 순이라 비교 방향이 게시물 목록과 반대이고, 같은 시각은 id로 갈라야 한다.
+  실행: 4003번의 GET /api/posts/:id/comments는 items, hasNext, nextCursor를 준다.
+  활용: homework2의 인기 글은 같은 커서 모양을 likeCount와 id로 바꾼다.
+*/
+
 // ~/instagram-api/lab/p3-33/practice3.js
 import express from 'express';
 import { z } from 'zod';

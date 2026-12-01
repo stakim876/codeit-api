@@ -1,3 +1,11 @@
+/*
+  복습: 대화 시험 화면의 연결
+  핵심: 로그인으로 쿠키를 받은 뒤 io()로 같은 서버에 연결하고, dm:send와 읽음, 입력 중을 주고받는다.
+  이유: 연결은 쿠키의 Access 토큰으로 사람을 정한다. 로그인 전에 열면 서버가 거절한다.
+  실행: 로그인 폼이 /api/v2/auth/login을 부르고 connect가 소켓을 연다. 다른 사람으로 다시 로그인하면 앞 연결을 닫는다.
+  활용: public의 대화 시험 HTML이 이 스크립트를 읽는다.
+*/
+
 // ~/instagram-api/public/dm-test.js
 const status = document.querySelector('#status');
 const result = document.querySelector('#result');

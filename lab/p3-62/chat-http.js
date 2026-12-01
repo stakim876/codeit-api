@@ -1,3 +1,11 @@
+/*
+  복습: 긴 폴링으로 새 채팅을 기다린다.
+  핵심: GET /messages/wait는 새 글이 없으면 waiting에 응답을 25초 붙잡았다가 빈 배열로 끝낸다.
+  이유: POST /messages가 201을 준 뒤 붙잡은 응답에 그 메시지 배열을 실어 바로 깨운다.
+  실행: 4001에서 after 뒤의 id, name, text만 오고, 25초 동안 없으면 빈 배열이다.
+  활용: chat-ws.js는 같은 채팅을 연결이 열린 동안 type으로 밀어 준다.
+*/
+
 // ~/instagram-api/lab/p3-62/chat-http.js
 import express from 'express';
 

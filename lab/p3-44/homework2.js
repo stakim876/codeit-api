@@ -1,3 +1,11 @@
+/*
+  복습: 내 로그인 기기 목록과 하나 지우기
+  핵심: GET /sessions는 verifyAccessToken의 sid와 같은 행에 current true를 주고, DELETE는 userId가 내 것일 때만 지운다.
+  이유: id만으로 지우면 남의 세션 번호를 아는 사람이 그 기기를 로그아웃시킨다.
+  실행: 4012번의 GET /sessions는 id, createdAt, endsAt, current 배열이고, 없는 id의 DELETE는 404다.
+  활용: practice2.js가 보여주는 30일과 7일 중 이른 시각을 endsAt으로 이 응답에 넣는다.
+*/
+
 // ~/instagram-api/lab/p3-44/homework2.js
 // 내가 로그인해 둔 기기 목록과 «이 기기 내보내기» — 수업 백엔드의 데이터베이스와 로그인 확인을 그대로 쓴다.
 import express from 'express';

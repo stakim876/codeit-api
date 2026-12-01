@@ -1,3 +1,11 @@
+/*
+  복습: 해시태그 그리드 쿼리
+  핵심: limit은 1~50이고 기본은 12다. cursor는 앞 응답의 nextCursor다.
+  이유: 그리드가 한 줄에 셋이라 기본 개수는 3의 배수다. 상한이 없으면 한 태그의 글을 한 번에 다 달라고 할 수 있다.
+  실행: hashtagPostsQuerySchema를 GET /hashtags/:name/posts가 쓴다.
+  활용: 해시태그 화면이 limit과 cursor로 다음 칸을 받는다.
+*/
+
 // ~/instagram-api/schemas/hashtagSchema.js
 import { z } from 'zod';
 

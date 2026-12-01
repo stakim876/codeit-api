@@ -1,3 +1,11 @@
+/*
+  복습: 마지막 관리자는 트랜잭션으로 지키기
+  핵심: demote가 prisma.$transaction 안에서 FOR UPDATE로 센 뒤 admins.length가 1 이하면 update하지 않는다.
+  이유: 두 요청이 동시에 2명을 보면 둘 다 내려 시험용 관리자가 0명이 된다.
+  실행: 실행하면 관리자 둘의 내리기 결과와 «남은 시험용 관리자: 1명»이 찍히고, boss. 사용자는 지워진다.
+  활용: 수업 서버가 역할을 내릴 때도 같은 잠금이 없으면 마지막 ADMIN이 사라진다.
+*/
+
 // ~/instagram-api/lab/p3-48/practice3.js
 import { prisma } from '../../db.js';
 

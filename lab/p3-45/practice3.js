@@ -1,3 +1,11 @@
+/*
+  복습: 로그인 뒤 돌아갈 주소 거르기
+  핵심: isSafe가 URL(next, SITE).origin이 http://localhost:3001과 같을 때만 true다.
+  이유: next를 Location에 그대로 쓰면 //evil.example처럼 다른 사이트로 보낸다.
+  실행: /jaehoon은 통과이고, https://evil.example, //evil.example, javascript:alert(1), undefined는 거절과 실제 이동 주소가 찍힌다.
+  활용: 수업 화면의 로그인 복귀 주소도 우리 origin 안의 경로만 받아야 한다.
+*/
+
 // ~/instagram-api/lab/p3-45/practice3.js
 const SITE = 'http://localhost:3001';
 

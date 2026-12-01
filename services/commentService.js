@@ -1,3 +1,11 @@
+/*
+  복습: 댓글을 오래된 순으로 읽고 쓰기
+  핵심: 댓글과 답글은 시각이 이른 순이다. 원댓글만 게시물의 댓글 수를 올리고, 답글에는 답글을 달지 않는다.
+  이유: 피드와 정렬이 반대라 커서 비교도 반대다. 답글의 답글까지 받으면 목록이 깊어진다.
+  실행: getComments 기본 20, getReplies 기본 3이다. parentId가 있으면 그 원댓글이 같은 글에 있어야 한다. 삭제는 댓글 작성자나 글 작성자만 된다.
+  활용: commentController가 이 함수를 부르고, 작성은 멘션 알림도 같은 트랜잭션에 남긴다.
+*/
+
 // ~/instagram-api/services/commentService.js
 import { prisma } from '../db.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../errors.js';

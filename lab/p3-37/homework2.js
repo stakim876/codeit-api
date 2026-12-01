@@ -1,3 +1,11 @@
+/*
+  복습: 에러 코드로 가입 폼의 칸 고르기
+  핵심: FIELD[body.error.code]가 username 또는 emailOrPhone을 고르고, 표에 없으면 form이다.
+  이유: 문장은 사람에게만 보여주고, 어느 칸을 고칠지는 코드로 정해야 문장이 바뀌어도 칸이 같다.
+  실행: jaehoon으로 가입하면 [username]이 찍히고, 형식이 틀린 가입은 [form]과 message가 찍힌다.
+  활용: 수업 서버 POST /api/v2/auth/signup의 error.code를 이 표가 읽는다.
+*/
+
 // ~/instagram-api/lab/p3-37/homework2.js
 
 // 에러 코드마다 문장을 보여 줄 입력 칸 — 가입 화면의 칸 이름(name 속성)과 같다.

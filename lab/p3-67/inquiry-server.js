@@ -1,3 +1,11 @@
+/*
+  복습: 화면이 다시 붙기 전에 연결을 잠시 막는다.
+  핵심: POST /dev/drop은 user 번호 방의 conn.close 뒤 blockedUntil 동안 io.engine.use가 403이다.
+  이유: 화면은 403을 네트워크 실패로 보고 간격을 늘려 다시 시도한다.
+  실행: 4067에서 GET /api/inquiries는 0.5초 뒤 마지막 메시지 순이고, 메시지는 cursor로 10개씩이다.
+  활용: public/customer.js가 /dev/drop?user=jaehoon과 inquiry:send를 이 서버에 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-67/inquiry-server.js
 import express from 'express';
 import cors from 'cors';

@@ -1,3 +1,11 @@
+/*
+  복습: 두 버전 공지 문서를 한 OpenAPI에 적기
+  핵심: errorOf가 MESSAGES에 있는 코드만 enum으로 넣고, v2 성공 응답은 data로 감싼다.
+  이유: 문서에만 있는 코드를 적거나 서버만 보내는 코드가 있으면 화면이 그 코드를 처리할 수 없다.
+  실행: 4011번의 GET /api/openapi.json에 /api/v2/notices와 deprecated인 /api/notices가 있고 /api/docs가 Swagger다.
+  활용: notices.js의 sendError가 이 문서의 error 모양 code, message, path, timestamp를 실제로 보낸다.
+*/
+
 // ~/instagram-api/lab/p3-38/homework1.js
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';

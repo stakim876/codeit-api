@@ -1,3 +1,11 @@
+/*
+  복습: 안 읽은 문의 수를 방 줄에 적어 둔다.
+  핵심: inquiry:send는 상대의 buyerUnread나 sellerUnread를 1 올리고, inquiry:read는 내 쪽을 0으로 둔다.
+  이유: 목록의 unreadCount를 줄 때마다 isRead를 세지 않으려고 숫자를 같이 고친다.
+  실행: GET /api/inquiries의 각 항목에 unreadCount가 실려 4001에서 나온다.
+  활용: practice1.js가 적어 둔 lastMessageId로 미리보기만 찾는다.
+*/
+
 // ~/instagram-api/lab/p3-65/homework2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

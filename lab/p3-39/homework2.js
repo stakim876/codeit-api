@@ -1,3 +1,11 @@
+/*
+  복습: 솔트와 bcrypt가 다섯 사람에게 얼마나 더 걸리나
+  핵심: 솔트 없는 sha256은 10만 번을 한 번만 재고, bcrypt cost 12는 20번의 평균으로 10만 번을 짐작한다.
+  이유: 솔트나 bcrypt는 사람마다 다시 계산해야 해서, 표 하나를 다섯 명에게 재사용할 수 없다.
+  실행: 솔트 없는 SHA-256, 솔트와 SHA-256, bcrypt cost 12의 한 사람과 다섯 사람 시간이 찍힌다.
+  활용: words.js의 samplePasswords와 users-salted.js의 salt를 이 비교가 읽는다.
+*/
+
 // ~/instagram-api/lab/p3-39/homework2.js
 import { createHash } from 'node:crypto';
 import bcrypt from 'bcrypt';

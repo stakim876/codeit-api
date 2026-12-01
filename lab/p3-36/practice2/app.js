@@ -1,3 +1,11 @@
+/*
+  복습: 서버가 뜰 때 서비스를 바로 부르기
+  핵심: listen 전에 addTag('#Seoul'), addTag('busan '), addTag('JEJU')를 부르고 4002에서 /api/tags를 연다.
+  이유: 예전 앱의 태그를 HTTP로 다시 넣으면 라우트와 다른 규칙으로 저장될 수 있다.
+  실행: 4002번의 GET /api/tags는 seoul, busan, jeju다.
+  활용: add-user.js가 userService.createUser를 요청 없이 같은 방식으로 부른다.
+*/
+
 // ~/instagram-api/lab/p3-36/practice2/app.js
 import express from 'express';
 import tagsRouter from './routes/tags.js';

@@ -1,3 +1,11 @@
+/*
+  복습: 주소의 번호를 정수로 바꾸기
+  핵심: 정수가 아니면 그 자원이 없다는 404를 내고, 정수면 req.postId 같은 속성에 담는다.
+  이유: 주소의 값은 문자열이라 그대로 쿼리에 넣으면 다른 글이 맞거나 500이 난다. 없는 번호와 숫자가 아닌 값을 같은 404로 답하면 번호 형식을 알려 주지 않는다.
+  실행: parseId, parseUserId, parseCommentId, parseConversationId, parseNotificationId가 각각 다른 NotFound 코드를 쓴다.
+  활용: 라우터의 router.param과 router.use가 라우트보다 먼저 이 함수를 부른다.
+*/
+
 // ~/instagram-api/middlewares/params.js
 import { NotFoundError } from '../errors.js';
 

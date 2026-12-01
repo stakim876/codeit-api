@@ -1,3 +1,11 @@
+/*
+  복습: 프로필에서 고칠 수 있는 필드만 받기
+  핵심: profileSchema는 name과 bio만 두고, PATCH /me는 safeParse에 성공한 필드만 Object.assign한다.
+  이유: 보낸 JSON의 role까지 덮어쓰면 회원이 자기 역할을 바꿀 수 있다.
+  실행: 4001번의 PATCH /me에 role을 함께 보내도 응답의 role은 USER로 남고, name이 비면 400이다.
+  활용: 수업 가입 스키마도 역할은 본문에서 받지 않고 서버가 정한다.
+*/
+
 // ~/instagram-api/lab/p3-43/practice1.js
 import express from 'express';
 import { z } from 'zod';

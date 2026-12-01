@@ -1,3 +1,11 @@
+/*
+  복습: 대화방, 메시지 목록, 보내기, 입력 중 규칙
+  핵심: 메시지 목록의 after와 cursor는 함께 쓰지 않는다. 보내기는 1~1000자이고 보낸 사람은 받지 않는다.
+  이유: after는 끊긴 사이에 온 메시지를 채우고, cursor는 이전 페이지다. 둘을 같이 쓰면 어느 기준으로 자를지 정해지지 않는다.
+  실행: after와 cursor가 같이 있으면 400이다. messageSendSchema와 typingSchema는 소켓 이벤트도 쓴다.
+  활용: 대화 라우터와 realtime.js의 dm:send, dm:typing이 이 스키마로 검사한다.
+*/
+
 // ~/instagram-api/schemas/conversationSchema.js
 import { z } from 'zod';
 

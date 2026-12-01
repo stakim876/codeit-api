@@ -1,3 +1,11 @@
+/*
+  복습: 확인된 이메일만 회원에 적기
+  핵심: findOrCreateMember가 emailVerified일 때만 verifiedEmail을 저장하고, 톡 toProfile은 email_checked === true를 본다.
+  이유: 확인되지 않은 이메일을 회원의 이메일로 두면 그 주소의 주인과 다른 사람이 그 값으로 겹친다.
+  실행: 4002번의 톡 가입은 scope talk_email이고, 확인되지 않은 이메일은 회원 email이 비며 겹쳐도 EMAIL_TAKEN이 아니다.
+  활용: practice3.js의 readEmail이 카카오에서 두 플래그를 같이 보는 규칙과 같다.
+*/
+
 // ~/instagram-api/lab/p3-47/homework1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

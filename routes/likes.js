@@ -1,3 +1,11 @@
+/*
+  복습: 게시물 좋아요 주소 지도
+  핵심: «나»는 주소의 번호가 아니라 로그인 정보다. PUT과 DELETE /me는 몇 번을 보내도 결과가 같다.
+  이유: 사용자 번호를 주소에 두면 다른 사람 대신 좋아요를 누를 수 있다.
+  실행: GET /는 누른 사람 이름이고, /me만 PUT과 DELETE를 받는다.
+  활용: app.js가 /posts/:id/likes에 이 라우터를 붙인다.
+*/
+
 // ~/instagram-api/routes/likes.js
 import express from 'express';
 import * as likeController from '../controllers/likeController.js';

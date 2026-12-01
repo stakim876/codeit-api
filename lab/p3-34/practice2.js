@@ -1,3 +1,11 @@
+/*
+  복습: 회원 이름 모양을 v1과 v2로 나누기
+  핵심: v1은 name을 문자열로, v2는 { family, given }으로 주고 v1에는 Deprecation과 Sunset을 붙인다.
+  이유: 같은 name 필드의 모양이 바뀌면 한 응답에 둘 다 둘 수 없어 주소를 /api/v1과 /api/v2로 나눈다.
+  실행: 4002번의 GET /api/v1/members/1은 name이 문자열이고 Deprecation 헤더가 있다.
+  활용: notices.js가 공지 목록을 배열과 { pinned, items }로 같은 방식으로 나눈다.
+*/
+
 // ~/instagram-api/lab/p3-34/practice2.js
 import express from 'express';
 

@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰를 달고 지우고 숨길 때 읽는 상품과 리뷰다.
+  핵심: products는 sellerId와 reviewCount를 가지고, 1번 상품은 리뷰 열 개 중 reviewCount가 8이다.
+  이유: 목록을 줄 때마다 숨기지 않은 리뷰를 세지 않으려고 숫자를 따로 적는다.
+  실행: practice1.js, practice2.js, homework2.js가 이 배열을 메모리에서 고친다.
+  활용: 2번 jaehoon이 텀블러 판매자라 수업 로그인의 userId와 맞춘다.
+*/
+
 // ~/instagram-api/lab/p3-54/shop-data.js
 // 리뷰 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 

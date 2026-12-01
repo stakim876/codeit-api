@@ -1,9 +1,9 @@
 /*
-  복습: 세션 행을 데이터베이스에 두기
-  핵심: 세션 ID로 행을 만들고, 찾고, 지운다. 기한이 지난 행은 없는 것으로 보고 찾은 김에 지운다.
-  이유: 메모리에만 두면 서버가 다시 뜨면 로그인 상태가 사라진다.
-  실행: createSession, findSession, deleteSession이 sessions 표를 본다.
-  활용: 로그아웃하면 그 세션 ID로는 다시 통과하지 못한다.
+  복습: 로그인 기록과 Refresh 토큰
+  핵심: 세션 행에 Refresh 비밀값의 해시만 둔다. 토큰은 «행 ID.비밀값»이고, 다시 쓸 때마다 비밀값을 바꾼다. 직전 비밀값이 다시 오면 그 기록을 지운다.
+  이유: 비밀값을 테이블에 그대로 두면 데이터베이스가 새면 그 로그인으로 새 Access를 받을 수 있다. 이미 쓴 Refresh가 다시 오면 훔친 토큰일 수 있다.
+  실행: createSession이 7일짜리 행을 만들고, rotateRefreshToken이 회전한다. 처음 로그인부터 30일이 지나면 다시 로그인해야 한다.
+  활용: authService의 startSession, reissue, logout이 이 함수를 부른다.
 */
 
 // ~/instagram-api/services/sessionService.js

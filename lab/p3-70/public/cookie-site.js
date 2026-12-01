@@ -1,3 +1,11 @@
+/*
+  복습: 브라우저에서 다른 사이트 쿠키가 가는지 본다.
+  핵심: tryLogin은 credentials가 include인 POST /api/login 뒤에 GET /api/me를 같은 base로 보낸다.
+  이유: #direct-lax는 4077에 Lax라 화면 4076에서 쿠키가 안 실리고, #same은 빈 base라 같은 출처다.
+  실행: #log에 로그인 status와 나는 누구 JSON이 한 줄씩 붙는다.
+  활용: cookie-site.js가 4077에서 SameSite를 굽고 4076의 /api가 그 쿠키를 대신 넘긴다.
+*/
+
 // ~/instagram-api/lab/p3-70/public/cookie-site.js
 const log = (line) => {
   document.querySelector('#log').textContent += `${line}\n`;

@@ -1,3 +1,11 @@
+/*
+  복습: 목록은 열고 쓰기는 로그인 뒤에
+  핵심: GET /notices는 requireLogin보다 위이고, POST는 res.locals.userId를 authorId로 저장한다.
+  이유: 공지를 누구나 보게 하면서도, 누가 썼는지는 본문이 아니라 세션의 회원으로 정해야 한다.
+  실행: 4002번의 GET /notices는 배열이고, 쿠키 없는 POST는 401 JSON이다.
+  활용: practice3.js가 같은 requireLogin 아래에서 댓글 삭제에 403을 더한다.
+*/
+
 // ~/instagram-api/lab/p3-41/practice2.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

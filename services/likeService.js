@@ -3,7 +3,7 @@
   핵심: 좋아요 행과 like_count 변경은 한 트랜잭션이다. 이미 있으면 skipDuplicates로 숫자가 오르지 않는다.
   이유: 행만 들어가고 숫자가 그대로면 화면의 하트 수와 표가 어긋난다. 같은 요청을 여러 번 보내도 결과가 같아야 한다.
   실행: like는 { liked: true, likeCount }를, unlike는 liked false를 돌려준다. 없는 글이나 사용자는 좋아요에서 404다. getLikers는 사용자 이름 배열이다.
-  활용: PUT과 DELETE /api/posts/:id/likes/:userId가 이 함수를 부른다.
+  활용: PUT과 DELETE /api/posts/:id/likes/me가 이 함수를 부른다.
 */
 
 // ~/instagram-api/services/likeService.js

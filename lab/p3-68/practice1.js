@@ -1,3 +1,11 @@
+/*
+  복습: 도움이 돼요를 누를 때 알림을 같이 넣는다.
+  핵심: PUT helpful/me는 처음 누를 때만 helpfuls와, 내 리뷰가 아니면 notifications를 넣는다.
+  이유: 같은 PUT을 여러 번 보내도 helpful true 하나여야 알림이 늘지 않는다.
+  실행: DELETE는 그 helpfulId의 알림도 splice하고 helpful false와 helpfulCount를 4068에서 준다.
+  활용: GET /api/notifications는 receiverId가 나인 알림을 최근 순으로 준다.
+*/
+
 // ~/instagram-api/lab/p3-68/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

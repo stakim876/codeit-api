@@ -1,3 +1,11 @@
+/*
+  복습: 두 사람의 대화방 하나와 메시지
+  핵심: 작은 번호가 a 자리라 같은 두 사람은 방이 하나다. 목록은 마지막 메시지 시각이 늦은 순이고, 삭제는 내 쪽 시각만 적는다.
+  이유: 누가 먼저 열든 방이 둘이면 메시지가 갈린다. 방을 실제로 지우면 상대의 기록도 사라진다.
+  실행: openConversation은 created로 새 방인지 알린다. getMessages는 cursor 또는 after다. markAsRead는 상대가 보낸 안 읽은 메시지만 바꾼다. 남의 방은 404다.
+  활용: conversationController와 realtime.js의 dm:send가 이 서비스를 부른다.
+*/
+
 // ~/instagram-api/services/conversationService.js
 import { prisma } from '../db.js';
 import { BadRequestError, NotFoundError } from '../errors.js';

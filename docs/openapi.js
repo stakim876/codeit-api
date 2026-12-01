@@ -1,3 +1,11 @@
+/*
+  복습: API 계약을 OpenAPI로 적기
+  핵심: 성공은 data 봉투, 실패는 error 봉투이고, 에러 코드는 MESSAGES에 있는 것만 적는다.
+  이유: 문서에 없는 코드를 적으면 서버가 뜨다가 멈춰서 바로 드러난다. 스키마를 문서와 따로 적으면 검사와 설명이 갈린다.
+  실행: Zod 스키마를 컴포넌트로 넣고, /api/openapi.json과 Swagger가 이 객체를 읽는다.
+  활용: /api/docs 화면이 이 문서를 보여 준다.
+*/
+
 // ~/instagram-api/docs/openapi.js
 // 우리 API 의 계약을 OpenAPI 형식으로 적은 문서다.
 import { z } from 'zod';

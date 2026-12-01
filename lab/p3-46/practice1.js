@@ -1,3 +1,11 @@
+/*
+  복습: 소셜 닉네임으로 사용자 이름 고르기
+  핵심: pickUsername이 NOT_ALLOWED로 거른 글자가 3자 미만이면 provider를 쓰고, taken이면 id의 끝 네 글자를 붙인다.
+  이유: 닉네임에는 한글과 느낌표가 있고, 그대로 쓰면 우리 사용자 이름 규칙을 벗어난다.
+  실행: minsu_dev는 그대로, 민수와 Min Su!는 kakao, 두 번째 minsu_dev는 끝 네 글자가 붙은 이름이 찍힌다.
+  활용: practice2.js의 toProfile이 제공자 응답을 이 함수가 받는 name으로 맞춘다.
+*/
+
 // ~/instagram-api/lab/p3-46/practice1.js
 
 // 사용자 이름에 쓸 수 없는 글자 — 영문, 숫자, 밑줄(_), 마침표(.)가 아닌 글자다.

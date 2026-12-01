@@ -1,3 +1,11 @@
+/*
+  복습: 좋아요 수 내림차순 커서
+  핵심: afterCursor가 likeCount lte와 id lt로, 인기 순의 다음 장만 고른다.
+  이유: 좋아요 수가 같은 글이 있어 정렬 키를 id까지 써야 같은 글이 두 페이지에 나오지 않는다.
+  실행: 4012번의 GET /api/popular-posts는 items, hasNext, nextCursor이고 커서는 likeCount와 id다.
+  활용: practice3의 decodeCursor가 댓글에서는 createdAt과 id를 같은 방식으로 푼다.
+*/
+
 // ~/instagram-api/lab/p3-33/homework2.js
 import express from 'express';
 import { z } from 'zod';

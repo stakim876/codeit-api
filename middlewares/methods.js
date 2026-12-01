@@ -1,3 +1,11 @@
+/*
+  복습: 받지 않는 메서드에 405
+  핵심: Allow에 받는 메서드를 적고 MethodNotAllowedError를 next로 넘긴다.
+  이유: 404로 답하면 주소가 없는 것인지 메서드가 틀린 것인지 요청한 쪽이 모른다.
+  실행: allowOnly('GET', 'POST')는 Allow: GET, POST와 405다.
+  활용: 각 라우터의 router.all이 라우트보다 아래에 이 함수를 둔다.
+*/
+
 // ~/instagram-api/middlewares/methods.js
 import { MethodNotAllowedError } from '../errors.js';
 

@@ -1,3 +1,11 @@
+/*
+  복습: 관리자가 공지를 숨긴 이유를 기록하기
+  핵심: PATCH /notices/:id/hide가 reason을 받은 뒤 record로 auditLog에 actorId, HIDE_NOTICE, targetId를 남긴다.
+  이유: 숨긴 사실만 있으면 누가 왜 숨겼는지 나중에 확인할 수 없고, 토큰이나 비밀번호는 기록에 넣으면 안 된다.
+  실행: 4012번의 성공은 hidden true인 공지고, 이유가 비면 400이다. GET /audit는 최근 기록이 위다.
+  활용: practice3.js의 requireAdmin이 수업 서버 /api/v2/auth/me로 역할을 다시 보는 부분을 이 파일이 기록과 함께 쓴다.
+*/
+
 // ~/instagram-api/lab/p3-43/homework2.js
 import express from 'express';
 import jwt from 'jsonwebtoken';

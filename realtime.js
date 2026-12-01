@@ -1,3 +1,11 @@
+/*
+  복습: Socket.IO로 대화와 알림 보내기
+  핵심: 연결은 Access 토큰으로 사람을 정하고 user:번호 방에 넣는다. dm:send는 그 방의 두 사람에게만 dm:message를 보내고, REST는 emitToUsers로 알린다.
+  이유: 보낸 사람을 화면이 적은 값으로 정하면 다른 사람 이름으로 메시지를 보낼 수 있다. 이벤트 함수의 에러는 Express 에러 미들웨어로 가지 않는다.
+  실행: startRealtime이 HTTP 서버에 붙는다. 실패 ack는 { error }, 성공은 { data }다. dropConnections는 개발용으로 연결을 끊고 잠시 막는다.
+  활용: app.js가 listen한 서버를 startRealtime에 넘기고, 알림 서비스가 emitToUsers를 부른다.
+*/
+
 // ~/instagram-api/realtime.js
 import { Server } from 'socket.io';
 import cookieParser from 'cookie-parser';

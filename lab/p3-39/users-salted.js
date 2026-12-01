@@ -1,3 +1,11 @@
+/*
+  복습: 사람마다 솔트가 다른 사용자 표
+  핵심: users의 각 줄은 username, salt, hash이고 다섯 사람의 hash는 서로 다르다.
+  이유: 로그인할 때 그 사람의 salt를 붙여 다시 해시해야 해서 salt를 hash 옆에 저장한다.
+  실행: 이 파일을 실행해도 출력은 없다. cost-salted.js와 homework2.js가 이 배열을 읽는다.
+  활용: cost-salted.js가 사람마다 salt를 붙여 words.js의 samplePasswords를 다시 해시한다.
+*/
+
 // ~/instagram-api/lab/p3-39/users-salted.js
 // 이번에는 사람마다 솔트를 붙여 해시해 저장한 users 테이블 — 솔트도 해시 옆에 함께 저장한다.
 export const users = [

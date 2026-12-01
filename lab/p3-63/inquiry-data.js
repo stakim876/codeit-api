@@ -1,3 +1,11 @@
+/*
+  복습: 문의 실습이 읽는 상품, 방, 메시지다.
+  핵심: inquiries는 productId, buyerId, buyerClearedAt, sellerClearedAt이고 messages는 isRead를 가진다.
+  이유: 4번 방에는 메시지가 없어서 lastMessage가 null인지 본다.
+  실행: p3-63의 practice와 homework, 그리고 p3-64와 p3-65가 이 배열을 읽는다.
+  활용: 1번 방은 nayeon이 jaehoon의 텀블러를 묻는 방이고 3번 메시지는 isRead가 false다.
+*/
+
 // ~/instagram-api/lab/p3-63/inquiry-data.js
 // 상품 문의 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 // 서버를 다시 켜면 읽음과 지우기가 처음대로 돌아온다.

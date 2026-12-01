@@ -1,3 +1,11 @@
+/*
+  복습: 톡이 이메일은 scope가 있을 때만 주기
+  핵심: asksEmail이 scope에 talk_email이 있을 때만 동의 칸을 두고, /v2/me는 email_checked를 그 동의 안에 넣는다.
+  이유: 앱이 이메일을 요청하지 않았는데 account.email을 주면 동의한 범위를 넘는다.
+  실행: 4003번의 동의 화면에 이메일 칸은 talk_email이 있을 때만 있고, redirectUris는 /talk/callback과 /callback 둘이다.
+  활용: homework1.js의 talk 전략이 scope talk_email과 email_checked를 이 응답에서 읽는다.
+*/
+
 // ~/instagram-api/lab/p3-47/talk-server.js
 // 실습용 제공자 «톡» — 강의 자료로 나눠 주는 완성 파일이에요.
 import express from 'express';

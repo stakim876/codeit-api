@@ -1,3 +1,11 @@
+/*
+  복습: 리뷰 목록 실습이 읽는 사람, 상품, 리뷰 행이다.
+  핵심: reviews는 id, productId, authorId, content, createdAt, hidden이고 3번과 9번은 hidden이다.
+  이유: 시각이 같은 4번과 5번은 번호가 작은 쪽이 먼저라 배열 순서로 보내면 안 된다.
+  실행: practice1.js와 practice2.js, homework2.js가 이 배열을 메모리에서 읽는다.
+  활용: 3번 상품은 리뷰가 없고 jisoo는 글을 안 써서 빈 목록과 404를 가른다.
+*/
+
 // ~/instagram-api/lab/p3-53/shop-data.js
 // 리뷰 실습 서버가 쓰는 데이터 — 실습 서버라 데이터베이스 대신 메모리에 둔다.
 

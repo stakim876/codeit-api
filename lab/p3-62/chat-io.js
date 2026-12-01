@@ -1,3 +1,11 @@
+/*
+  복습: 소켓 이벤트 이름으로 채팅, 입력 중, 귓속말을 나눈다.
+  핵심: whisper는 받는 사람 방과 내 방에만 chat을 보내고, typing은 socket.broadcast.emit이다.
+  이유: 연결로 간 글은 그때 붙어 있던 사람만 봐서 messages에 id를 쌓고 GET /messages로 다시 준다.
+  실행: 4003에서 chat은 전원, typing은 나 제외, 귓속말은 그 이름 방과 내 방만 받는다.
+  활용: chat-ws.js의 type 분기와 같은 역할을 이벤트 이름이 한다.
+*/
+
 // ~/instagram-api/lab/p3-62/chat-io.js
 import express from 'express';
 import { Server } from 'socket.io';

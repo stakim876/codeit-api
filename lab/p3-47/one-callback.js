@@ -1,3 +1,11 @@
+/*
+  복습: 콜백 주소 하나에서 제공자 고르기
+  핵심: /login과 /talk이 lab_provider 쿠키를 심고, GET /callback이 그 값으로 passport.authenticate(provider)를 고른다.
+  이유: 제공자에 등록한 redirect_uri가 하나뿐이면 /talk/callback을 따로 둘 수 없다.
+  실행: 4002번의 두 시작 주소가 같은 /callback으로 돌아오고, 터미널에 lab_provider와 state가 찍힌다.
+  활용: homework2.js는 주소로 전략을 고르고, 이 파일은 떠날 때 심은 쿠키로 고른다.
+*/
+
 // ~/instagram-api/lab/p3-47/one-callback.js
 // 돌아올 주소를 /callback 하나로 합친 서비스 — 강의 자료로 나눠 주는 파일이에요.
 import { randomBytes, randomUUID } from 'node:crypto';

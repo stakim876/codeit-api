@@ -1,3 +1,11 @@
+/*
+  복습: 문의방의 마지막 메시지를 방 줄에 적어 둔다.
+  핵심: inquiry:send가 lastMessageId와 lastMessageAt을 같이 고치고, GET /api/inquiries는 latestFirst로 정렬한다.
+  이유: 목록을 줄 때마다 그 방 메시지를 전부 정렬하지 않으려고 번호 하나만 찾는다.
+  실행: 4001 목록의 lastMessage는 messages.find로 그 번호 한 건이다.
+  활용: practice2.js가 lastMessageAt이 지운 시각보다 늦은 방만 isVisibleTo로 남긴다.
+*/
+
 // ~/instagram-api/lab/p3-65/practice1.js
 import express from 'express';
 import cookieParser from 'cookie-parser';

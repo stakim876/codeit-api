@@ -1,3 +1,11 @@
+/*
+  복습: 글에서 해시태그 이름 뽑기
+  핵심: # 뒤의 영문, 숫자, 한글, 밑줄을 뽑고 #을 떼어 소문자로 맞춘다. 한 글은 이름 30자, 30개까지다.
+  이유: #Seoul과 seoul을 다른 태그로 두면 같은 그리드가 둘로 갈린다.
+  실행: extractHashtags는 나온 차례대로 한 번씩만 돌려준다. 길거나 많으면 400이다. normalizeHashtag는 주소의 이름에도 쓴다.
+  활용: 글을 저장할 때와 해시태그 주소를 열 때 이 함수로 이름을 맞춘다.
+*/
+
 // ~/instagram-api/utils/hashtags.js
 import { BadRequestError } from '../errors.js';
 

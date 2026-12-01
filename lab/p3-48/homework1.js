@@ -1,3 +1,11 @@
+/*
+  복습: 이미 연결된 톡은 다른 회원에게 잇지 않기
+  핵심: linkTalk은 다른 회원의 계정이면 SOCIAL_ACCOUNT_TAKEN, 이 회원이 이미 톡이 있으면 PROVIDER_ALREADY_LINKED로 돌린다.
+  이유: 같은 톡을 덮어 잇거나 한 회원에 톡을 두 개 두면 예전 회원이 그 톡으로 들어오지 못한다.
+  실행: 4002번에서 소라의 톡을 다른 회원에 잇으면 /?error=SOCIAL_ACCOUNT_TAKEN이다.
+  활용: practice1.js의 linkTalk은 이 두 거절 없이 계정만 추가한다.
+*/
+
 // ~/instagram-api/lab/p3-48/homework1.js
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';

@@ -1,3 +1,11 @@
+/*
+  복습: 놓친 입찰을 번호 뒤로 다시 받는다.
+  핵심: GET /bids는 after보다 id가 큰 기록만 주고, 소켓은 io.emit으로 bid 한 건을 보낸다.
+  이유: 연결이 없던 사이 입찰은 이벤트로 못 받으니 번호로 빈틈을 메운다.
+  실행: 4007은 2만 원에서 시작하고, 낮은 금액은 rejected로 지금 price만 돌려준다.
+  활용: chat-http.js의 GET /messages도 after보다 큰 id만 준다.
+*/
+
 // ~/instagram-api/lab/p3-62/homework2.js
 import express from 'express';
 import { Server } from 'socket.io';

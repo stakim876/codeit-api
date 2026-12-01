@@ -1,3 +1,11 @@
+/*
+  복습: 구독 실습이 읽는 사람과 구독 줄이다.
+  핵심: subscriptions는 subscriberId와 authorId이고 users의 subscriberCount는 그 줄 수와 맞다.
+  이유: 글쓴이를 보여줄 때마다 구독자를 세지 않으려고 숫자를 따로 적는다.
+  실행: practice1.js와 homework1.js가 이 배열에 줄을 넣고 뺀다.
+  활용: jaehoon은 yuna와 sujin을 구독하고, jisoo의 subscriberCount는 0이다.
+*/
+
 // ~/instagram-api/lab/p3-60/subscribe-data.js
 // 글쓴이 구독 실습 서버가 쓰는 데이터다. 실습 서버라서 데이터베이스 대신 메모리에 둔다.
 
